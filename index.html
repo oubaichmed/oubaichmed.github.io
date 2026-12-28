@@ -13,18 +13,21 @@
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.06;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,4.6vw,52px)}
-h3{font-size:clamp(22px,2.4vw,29px)}
+h2{font-size:clamp(30px,3.4vw,42px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 48px;align-items:end;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.head p{color:var(--soft)}
+h3{font-size:22px;line-height:1.2}
 p{margin:0;max-width:66ch}
 a{color:inherit;text-underline-offset:4px}
-.in{width:min(1240px,100% - 40px);margin-inline:auto}
-.band{padding-block:clamp(64px,8vw,116px)}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:99px;border:2px solid var(--wheat);background:var(--wheat);color:#15220f;font:700 16px/1.2 Archivo,sans-serif;text-decoration:none;cursor:pointer}
+.in{width:min(1160px,100% - 40px);margin-inline:auto}
+.band{padding-block:clamp(64px,7vw,96px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:8px;border:2px solid var(--wheat);background:var(--wheat);color:#15220f;font:700 16px/1.2 Archivo,sans-serif;text-decoration:none;cursor:pointer}
 .btn.ghost{background:none;color:var(--ink);border-color:#5b7a67}
 .btn:hover{filter:brightness(1.1)}
 .todo{border:2px dashed #8aa193;border-radius:12px;color:var(--soft)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 [data-lang=fr] [lang=en],[data-lang=en] [lang=fr]{display:none!important}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr);padding-bottom:22px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -36,7 +39,8 @@ header .in{display:flex;align-items:center;gap:8px 26px;min-height:68px}
 header b{font-stretch:112%;font-weight:800;margin-right:auto;white-space:nowrap}
 header a{text-decoration:none}
 header nav{display:flex;gap:24px}
-header nav a{padding:10px 0;color:var(--soft)}header nav a:hover{color:var(--ink)}
+header nav a{padding:10px 0;color:var(--soft)}header nav a:hover,header nav a[aria-current]{color:var(--ink)}
+header nav a[aria-current]{box-shadow:inset 0 -2px var(--wheat)}
 #lang{min-width:48px;min-height:44px;background:none;border:2px solid #5b7a67;border-radius:99px;color:var(--ink);font:700 15px Archivo,sans-serif;cursor:pointer}
 #menu,header nav .m{display:none}
 @media(max-width:820px){
@@ -66,20 +70,20 @@ header nav .m{display:block;border:0;color:var(--wheat)}}
 <style>
 .hero{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:min(940px,calc(100vh - 68px));background:linear-gradient(#0a1912,#17402e 30%,#5f7a45 46%,#d9a052 57%)}
 .sky{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;align-items:end;padding-block:clamp(28px,5vh,60px) clamp(28px,5vh,56px)}
-.sky h1{font-size:clamp(34px,4.3vw,54px)}
+.sky h1{font-size:clamp(33px,3.7vw,46px)}
 .sky p{color:#d5dfd3;margin-bottom:22px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.name{display:block;width:min(1500px,100% - 24px);margin-inline:auto;margin-bottom:-2px}
+.name{display:block;width:min(1160px,100% - 40px);margin-inline:auto;margin-bottom:-2px}
 .name text{fill:#fbf2d9;font:900 139px Archivo,"Arial Black",sans-serif;font-stretch:125%}
 .field{position:relative;flex:1;min-height:clamp(270px,40vh,400px);background:#0e2418;overflow:hidden}
 .field canvas{position:absolute;inset:0;width:100%;height:100%}
 .field span.s{position:absolute;padding:4px 12px;border-radius:99px;background:#0a1912;font-weight:700;white-space:nowrap}
 .stage{position:relative;flex:1;display:flex;flex-direction:column}
 .nm{position:relative}
-.sun{position:absolute;left:58%;bottom:0;width:clamp(130px,23%,350px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,50%);background:linear-gradient(#ffd977,#f08a3c 52%);box-shadow:0 0 70px 26px #f2a24a66}
+.sun{position:absolute;left:calc(50% + .081*min(1160px,100% - 40px));bottom:0;width:clamp(130px,23%,300px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,50%);background:linear-gradient(#ffd977,#f08a3c 52%);box-shadow:0 0 70px 26px #f2a24a66}
 .hills{position:absolute;left:0;bottom:0;width:100%;height:62%}
 .name{position:relative}
-.me{position:absolute;bottom:56px;left:calc(50% + .081*min(1500px,100% - 24px));height:calc(100% - 38px);width:auto;transform:translateX(-50%);filter:drop-shadow(0 0 7px #ffd98a99)}
+.me{position:absolute;bottom:56px;left:calc(50% + .081*min(1160px,100% - 40px));height:calc(100% - 38px);width:auto;transform:translateX(-50%);filter:drop-shadow(0 0 7px #ffd98a99)}
 .me.cast{transform-origin:50% 99%;transform:translateX(-50%) scaleY(-.34) skewX(8deg);filter:brightness(0) blur(3px);opacity:.5}
 .field span.s{z-index:2}
 @media(max-width:760px){.field{min-height:360px}.field span.s{left:5%!important;right:auto!important}.sky{grid-template-columns:minmax(0,1fr)}}
@@ -111,10 +115,11 @@ header nav .m{display:block;border:0;color:var(--wheat)}}
 </section>
 
 <style>
-.facts{background:var(--wheat);color:#15220f}
-.facts .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-block:36px}
-.facts b{display:block;font-size:clamp(34px,4.6vw,58px);font-stretch:112%;font-weight:900;line-height:1}
-.facts div div{margin-top:8px;font-size:16px;line-height:1.4}
+.facts{background:var(--deep);border-bottom:1px solid var(--line)}
+.facts .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-block:40px}
+.facts .in>div{padding-inline:28px;border-left:1px solid var(--line)}.facts .in>div:first-child{padding-left:0;border:0}
+.facts b{display:block;font-size:clamp(30px,3.4vw,42px);font-stretch:112%;font-weight:800;color:var(--wheat);line-height:1}
+.facts div div{margin-top:10px;font-size:16px;line-height:1.4;color:var(--soft)}
 @media(max-width:760px){.facts .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="facts"><div class="in">
@@ -136,7 +141,7 @@ header nav .m{display:block;border:0;color:var(--wheat)}}
 @media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr);padding:0 0 0 44px;margin-top:36px}.flow::before,.flow::after{top:0;left:8px;width:6px;height:100%}.flow::after{background:linear-gradient(var(--mint),var(--wheat));transform:scaleY(var(--p))}.flow li::before{top:3px;left:-44px}}
 </style>
 <section class="band" id="method"><div class="in">
-  <h2><span lang="fr">Une seule personne, de la source à la décision</span><span lang="en">One person, from the source to the decision</span></h2>
+  <div class="head"><h2><span lang="fr">Méthode de travail</span><span lang="en">How I work</span></h2><p><span lang="fr">Un seul interlocuteur, de la source des données jusqu’à la décision.</span><span lang="en">One contact, from the data source to the decision.</span></p></div>
   <ul class="flow" id="flow">
     <li style="--c:#8fd0a5"><h3>Sources</h3><p><span lang="fr">Je capture les changements de votre base SQL Server au fil de l’eau, sans recharger des tables entières.</span><span lang="en">I capture changes in your SQL Server database as they happen, without reloading whole tables.</span></p></li>
     <li style="--c:#b5cf97"><h3><span lang="fr">Entrepôt</span><span lang="en">Warehouse</span></h3><p><span lang="fr">Je modélise un schéma en étoile et des mesures partagées, pour que chaque rapport donne le même chiffre.</span><span lang="en">I model a star schema and shared measures, so every report gives the same number.</span></p></li>
@@ -148,26 +153,30 @@ header nav .m{display:block;border:0;color:var(--wheat)}}
 <style>
 .work{background:var(--deep)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.chips button{min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid #42654f;background:none;color:var(--ink);font:600 16px Archivo,sans-serif;cursor:pointer}
+.chips button{min-height:44px;padding:8px 15px;border-radius:8px;border:1px solid #42654f;background:none;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#10271c}
-#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 40px;margin-top:36px}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:28px}
+.proj{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:0;background:#0c1f16;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .proj[hidden]{display:none}
-.proj svg{display:block;width:100%;border-radius:8px;margin-bottom:24px;font:700 19px Archivo,Arial,sans-serif}
+.proj>:not(svg){margin-inline:28px}
+.proj svg{display:block;width:100%;font:700 19px Archivo,Arial,sans-serif;background:#f4ead0}
+.proj .t{padding-block:24px 18px}
+.proj dl{margin-block:0}.proj dt{font-weight:700;font-size:15px;color:var(--mint)}.proj dd{margin:4px 0 18px;color:var(--soft)}
+.proj .q dd{color:var(--ink);font-weight:600;font-size:18px;line-height:1.4}
 .mv{animation:mv 2.6s ease-in-out infinite}@keyframes mv{0%{transform:none;opacity:0}20%,75%{opacity:1}100%{transform:translateX(92px);opacity:0}}
 .scan{animation:sc 3s ease-in-out infinite alternate}@keyframes sc{to{transform:translateY(126px)}}
 .proj:target h3{color:var(--wheat)}
-.proj small{display:block;margin:10px 0 18px;font-size:15px;color:var(--mint)}
-.proj small.wip{color:var(--wheat)}
-.proj .q{font-size:clamp(20px,2vw,25px);line-height:1.3;font-weight:600;margin-bottom:14px}
-.proj .d{color:var(--soft)}
-.steps{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:22px;font-size:15px;font-weight:600}
-.steps span.n{padding:7px 14px;border-radius:8px;background:var(--leaf)}
+.proj small{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:var(--soft)}
+.proj small::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mint)}
+.proj small.wip::before{background:var(--wheat)}
+.steps{display:flex;flex-wrap:wrap;gap:6px 0;padding-block:18px 26px;border-top:1px solid var(--line);font-size:14px;font-weight:600;align-self:end}
+.steps span.n{padding:6px 11px;border-radius:6px;background:var(--leaf)}
 .steps span.n:last-child{background:var(--wheat);color:#15220f}
-.steps i{align-self:center;width:22px;height:2px;background:#6d917b}
+.steps i{align-self:center;width:12px;height:2px;background:#6d917b}
 @media(max-width:820px){#list{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band work" id="projects"><div class="in">
-  <h2><span lang="fr">Chaque projet part d’un problème concret</span><span lang="en">Every project starts from a real problem</span></h2>
+  <div class="head"><h2><span lang="fr">Projets</span><span lang="en">Projects</span></h2><p><span lang="fr">Six projets, chacun présenté par le problème de départ et l’approche retenue.</span><span lang="en">Six projects, each shown by its starting problem and the approach I took.</span></p></div>
   <div class="chips" id="filters" role="group" aria-label="Filter"></div>
   <div id="list"></div>
   <p style="margin-top:44px;font-size:15px;color:var(--soft)"><span lang="fr">Illustrations de principe, sans données réelles.</span><span lang="en">Schematic illustrations, no real data shown.</span></p>
@@ -175,7 +184,7 @@ header nav .m{display:block;border:0;color:var(--wheat)}}
 
 <style>
 .map{display:grid;grid-template-columns:minmax(0,2.9fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
-.lots{background:#234d34;border:6px solid #ead9ab;border-radius:6px;overflow:hidden}
+.lots{background:#234d34;border:4px solid #ead9ab;border-radius:6px;overflow:hidden}
 .lots svg{display:block;font-family:Archivo,Arial,sans-serif}
 .zone text{font-weight:800;font-stretch:112%;paint-order:stroke;stroke:#234d34;stroke-width:6px;stroke-linejoin:round}
 .fields g{cursor:pointer;transition:opacity .2s;outline:none}
@@ -184,55 +193,59 @@ header nav .m{display:block;border:0;color:var(--wheat)}}
 .fields g:hover .edge{stroke:#fff;stroke-width:3}
 .fields g[aria-pressed=true] .edge,.fields g:focus-visible .edge{stroke:#fff;stroke-width:5}
 .fields .off{opacity:.2}
-.find{display:block;margin-top:24px;font-weight:700}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px 40px;align-items:end;margin-top:28px}.tools .chips{margin-top:0}
+.find{display:block;font-weight:700;font-size:15px}
 .find input{display:block;width:min(420px,100%);margin-top:8px;min-height:48px;padding:10px 16px;border:2px solid #5b7a67;border-radius:8px;background:var(--deep);color:var(--ink);font:16px Archivo,sans-serif}
 .panel{background:var(--deep);border-radius:6px;padding:28px;position:sticky;top:92px;min-height:280px}
 .panel h3{margin-bottom:6px}.panel p{color:var(--soft)}.panel p.u{color:var(--ink);margin-top:14px}
 .panel a{display:block;padding:12px 0;border-top:2px solid var(--line);font-weight:600}
 .panel div{margin-top:18px}
+@media(max-width:820px){.tools{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.map{grid-template-columns:minmax(0,1fr)}.map{display:block}.panel{bottom:10px;top:auto;min-height:0;margin-top:20px;padding:18px 20px;border:2px solid #42654f}.panel p.u{margin-top:8px}.panel div{margin-top:10px}.panel a{padding:8px 0}}
 </style>
 <section class="band" id="skills"><div class="in">
-  <h2><span lang="fr">Mes compétences</span><span lang="en">My skills</span></h2>
-  <p style="margin-top:16px;color:var(--soft)"><span lang="fr">Une ferme, six domaines, un champ par technologie. Choisissez un champ pour voir ce que j’en fais.</span><span lang="en">One farm, six domains, one field per technology. Pick a field to see what I do with it.</span></p>
-  <label class="find" for="b-find"><span lang="fr">Chercher une technologie</span><span lang="en">Find a technology</span><input type="search" id="b-find" autocomplete="off"></label>
+  <div class="head"><h2><span lang="fr">Compétences</span><span lang="en">Skills</span></h2><p><span lang="fr">Une ferme, six domaines, un champ par technologie. Choisissez un champ pour voir ce que j’en fais.</span><span lang="en">One farm, six domains, one field per technology. Pick a field to see what I do with it.</span></p></div>
+  <div class="tools">
   <div class="chips" id="domains" role="group" aria-label="Domains"></div>
+  <label class="find" for="b-find"><span lang="fr">Chercher une technologie</span><span lang="en">Find a technology</span><input type="search" id="b-find" autocomplete="off"></label>
+  </div>
   <div class="map"><div><p id="none" hidden><span lang="fr">Rien sous ce nom ici. Posez-moi la question dans le formulaire de contact.</span><span lang="en">Nothing under that name here. Ask me in the contact form.</span></p><div class="lots" id="lots"></div></div><aside class="panel" id="panel" aria-live="polite"></aside></div>
 </div></section>
 
 <style>
 .path{background:var(--deep)}
-.path .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:40px 72px;align-items:start}
+.cv{display:grid;grid-template-columns:320px minmax(0,1fr);gap:40px 64px;align-items:start;margin-top:40px}
+.cv article:first-child{border-top:0;padding-top:0}
 .photo{aspect-ratio:4/5;max-width:420px;overflow:hidden;border-radius:6px;padding:26px 30px 0;background:repeating-linear-gradient(100deg,#0a191214 0 14px,transparent 14px 34px),linear-gradient(#f1cd76,#d9a441)}
 .photo img{display:block;width:100%;height:auto}
-.path article{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;padding-block:28px;border-top:2px solid var(--line)}
-.path article>b{font-size:24px;font-stretch:112%;color:var(--wheat);line-height:1.2}
+.path article{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;padding-block:28px;border-top:1px solid var(--line)}
+.path article>b{font-size:19px;font-stretch:112%;color:var(--wheat);line-height:1.2}
 .path article p{color:var(--soft);margin-top:8px}
 .path article h3{font-size:22px}
-@media(max-width:820px){.path .in{grid-template-columns:minmax(0,1fr)}.path article{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.cv{grid-template-columns:minmax(0,1fr)}.path article{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band path" id="path"><div class="in">
+  <div class="head"><h2><span lang="fr">Parcours</span><span lang="en">Background</span></h2><p><span lang="fr">Basé au Maroc, je travaille en arabe, en français et en anglais, aux heures de bureau européennes.</span><span lang="en">Based in Morocco, I work in Arabic, French and English, during European office hours.</span></p></div>
+  <div class="cv">
   <div>
     <div class="photo"><img src="me.webp" alt="" loading="lazy"></div>
   </div>
   <div>
-    <h2><span lang="fr">Du terrain au modèle</span><span lang="en">From the field to the model</span></h2>
-    <p style="margin:18px 0 28px;color:var(--soft)"><span lang="fr">Basé au Maroc, je travaille en arabe, en français et en anglais, aux heures de bureau européennes.</span><span lang="en">Based in Morocco, I work in Arabic, French and English, during European office hours.</span></p>
-    <article><b><span lang="fr">Depuis 2019</span><span lang="en">Since 2019</span></b><div><h3><span lang="fr">Éditeur d’ERP agricole, Maroc</span><span lang="en">Agricultural ERP publisher, Morocco</span></h3><p><span lang="fr">Développeur .NET, puis développeur senior et spécialiste IA. Je dirige 15 développeurs, dont 10 seniors, sur un ERP agricole en Blazor et ASP.NET Core.</span><span lang="en">.NET developer, then senior developer and AI specialist. I lead 15 developers, 10 of them senior, on an agricultural ERP built with Blazor and ASP.NET Core.</span></p></div></article>
+        <article><b><span lang="fr">Depuis 2019</span><span lang="en">Since 2019</span></b><div><h3><span lang="fr">Éditeur d’ERP agricole, Maroc</span><span lang="en">Agricultural ERP publisher, Morocco</span></h3><p><span lang="fr">Développeur .NET, puis développeur senior et spécialiste IA. Je dirige 15 développeurs, dont 10 seniors, sur un ERP agricole en Blazor et ASP.NET Core.</span><span lang="en">.NET developer, then senior developer and AI specialist. I lead 15 developers, 10 of them senior, on an agricultural ERP built with Blazor and ASP.NET Core.</span></p></div></article>
     <article><b><span lang="fr">Études</span><span lang="en">Studies</span></b><div><h3><span lang="fr">École Polytechnique d’Agadir</span><span lang="en">École Polytechnique d’Agadir</span></h3><p><span lang="fr">Cursus d’ingénieur, option Big Data et IA, en parallèle de mon poste.</span><span lang="en">Engineering degree course, Big Data and AI track, alongside my job.</span></p></div></article>
     <article><b>2017</b><div><h3><span lang="fr">Deux hackathons nationaux remportés</span><span lang="en">Two national hackathons won</span></h3><p><span lang="fr">Double vainqueur au Maroc la même année.</span><span lang="en">Two wins in Morocco in the same year.</span></p></div></article>
   </div>
-</div></section>
+</div></div></section>
 </main>
 <style>
-footer{color-scheme:light;background:var(--wheat);color:#15220f}
+footer{background:var(--bg)}
 footer .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:44px 56px}
-footer p{margin-top:16px}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.links a,.links span.todo{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:99px;font-weight:700}
-.links a{background:#15220f;color:var(--ink);text-decoration:none}
-.links .todo{border-color:#6b5a25;color:#4a3e18}
-form{background:#fdf3d6;border-radius:8px;padding:clamp(20px,3vw,34px);display:grid;gap:18px}
+footer .g{margin-top:40px}
+.links a{display:block;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.links a:first-child{padding-top:0}
+.links small{display:block;font-size:15px;color:var(--soft)}.links b{font-size:18px;overflow-wrap:anywhere}
+.links a:hover b{color:var(--wheat)}
+form{color-scheme:light;color:#15220f;background:#f4ead0;border-radius:10px;padding:clamp(20px,3vw,34px);display:grid;gap:18px}
 form label,legend{font-weight:700;padding:0}
 fieldset{border:0;padding:0;margin:0}
 fieldset div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:12px}
@@ -240,18 +253,17 @@ fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:54px;pa
 fieldset label:has(:checked){background:#1d4a33;border-color:#1d4a33;color:#fff}
 fieldset input{accent-color:var(--wheat);width:18px;height:18px;margin:0}
 form input[type=text],textarea{display:block;width:100%;margin-top:8px;padding:12px 14px;border:2px solid #cdb671;border-radius:8px;background:#fff;color:#15220f;font:16px/1.5 Archivo,sans-serif}
-footer :focus-visible{outline-color:#15220f}
+form :focus-visible{outline-color:#15220f}
 .send{display:flex;flex-wrap:wrap;gap:10px}form .btn{background:#15220f;border-color:#15220f;color:var(--ink);justify-self:start}
 form .btn.alt{background:none;color:#15220f}
-.end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:64px;padding-top:20px;border-top:2px solid #cfa94f}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--soft)}
 @media(max-width:820px){footer .g{grid-template-columns:minmax(0,1fr)}}
 </style>
 <footer id="contact"><div class="in band">
+  <div class="head"><h2><span lang="fr">Contact</span><span lang="en">Contact</span></h2><p><span lang="fr">Disponible en freelance, ou en mission pouvant mener à une embauche.</span><span lang="en">Available for freelance work and contract-to-hire.</span></p></div>
   <div class="g">
     <div>
-      <h2><span lang="fr">Parlons de vos données</span><span lang="en">Let’s talk about your data</span></h2>
-      <p><span lang="fr">Disponible en freelance, ou en mission pouvant mener à une embauche. Cochez votre besoin, ajoutez deux phrases et envoyez-moi le message.</span><span lang="en">Available for freelance work and contract-to-hire. Tick what you need, add two sentences and send me the message.</span></p>
-      <div class="links" id="links"></div>
+            <div class="links" id="links"></div>
     </div>
     <form id="brief">
       <fieldset><legend><span lang="fr">Votre besoin</span><span lang="en">What you need</span></legend><div>
@@ -275,17 +287,17 @@ form .btn.alt{background:none;color:#15220f}
 <style>
 @media(max-width:600px){
 .band{padding-block:56px}
-h2{font-size:31px}
+h2{font-size:29px}
 .hero{min-height:0}
 .sky{padding-block:26px 40px;gap:16px}
 .sky h1{font-size:33px}.sky p{margin-bottom:18px}
 .cta{flex-wrap:nowrap}.cta .btn{flex:1 1 auto;justify-content:center;padding:10px 12px;font-size:15px;text-align:center}
 .field{min-height:max(360px,calc(100svh - 470px));max-height:470px}
-.facts b{font-size:clamp(28px,8.6vw,36px);white-space:nowrap}.facts .in{gap:24px 18px;padding-block:30px}
+.facts b{font-size:clamp(28px,8.6vw,36px);white-space:nowrap}.facts .in{gap:24px 18px;padding-block:30px}.facts .in>div{padding:0;border:0}
 .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:4px 20px;scrollbar-width:none;overscroll-behavior-x:contain}
 .chips::-webkit-scrollbar{display:none}.chips button{flex:none}
-#list{gap:52px}
-.proj svg{margin-inline:-20px;width:calc(100% + 40px);border-radius:0;font-size:24px}
+#list{gap:20px}
+.proj svg{font-size:24px}.proj>:not(svg){margin-inline:18px}
 .proj svg text[font-size="16"]{font-size:20px}
 #p-crop svg text{font-size:21px}#p-net svg text[font-size="16"]{font-size:18px}
 .steps{gap:6px;font-size:14px}.steps i{display:none}.steps span.n{padding:6px 11px}
@@ -344,13 +356,13 @@ const bx=(x,y,w,h,f,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx
 const say=(x,y,fr,en,a='')=>`<text lang="fr" x="${x}" y="${y}" ${a}>${fr}</text><text lang="en" x="${x}" y="${y}" ${a}>${en}</text>`;
 const grid=(x,y,on,c1,c2)=>bx(x,y,170,190,'#0f2a1b',8)+[0,1,2,3,4].map(j=>[0,1,2].map(i=>bx(x+12+i*50,y+14+j*34,44,24,on.includes(j)?c2:c1,3)).join('')).join('');
 const ART={
-ml:['#f1cd76',`<path d="M40 250H524" stroke="#15220f" stroke-width="3"/><path d="M330 158C380 120 440 96 520 56V148C450 152 390 168 330 176Z" fill="#fff" opacity=".55"/><path d="M40 214C80 206 96 170 140 178S200 222 244 190 296 150 330 166" fill="none" stroke="#15220f" stroke-width="6" stroke-linecap="round"/><path d="M330 166C390 146 450 122 520 100" fill="none" stroke="#b8432f" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 13"/><path d="M330 60V250" stroke="#15220f" stroke-width="2" stroke-dasharray="5 6"/>${[70,120,170,220,270,320].map((x,i)=>`<g transform="translate(${x} 250)"><path d="M0 0V-${18+i*3}" stroke="#2f7a4a" stroke-width="4"/><path d="M0-8q-12-2-13-14 12 2 13 14M0-8q12-2 13-14-12 2-13 14" fill="#2f7a4a"/></g>`).join('')}${say(40,46,'Récolte mesurée','Measured harvest')}${say(346,46,'Prévision','Forecast','fill="#8c2f20"')}<text x="40" y="280" font-size="16">Python</text><text x="284" y="280" font-size="16" text-anchor="middle">ONNX</text><text x="524" y="280" font-size="16" text-anchor="end">.NET</text>`],
-cdc:['#8fd0a5',`${grid(36,64,[1,3],'#3d6b52','#f1cd76')}${grid(354,64,[1,3],'#2b4a39','#f1cd76')}<path d="M206 124H354M206 192H354" stroke="#0f2a1b" stroke-width="3" stroke-dasharray="6 7"/><g class="mv">${bx(216,113,36,22,'#fff6d8',3)}${bx(216,181,36,22,'#fff6d8',3)}</g>${say(36,46,'Base ERP','ERP database')}${say(354,46,'Entrepôt','Warehouse')}${say(280,284,'Seules les lignes modifiées circulent','Only changed rows travel','text-anchor="middle" font-size="16"')}`],
-tab:['#f4ead0',`<g transform="translate(96 150)"><path d="M0-72 66-38V38L0 74-66 38V-38Z" fill="#1d4a33"/><path d="M0-72 66-38 0-4-66-38Z" fill="#8fd0a5"/><path d="M0-4 66-38V38L0 74Z" fill="#2f7a4a"/><path d="M-33-55 33-21V56M33-55-33-21V56M-66 0 0 35 66 0" fill="none" stroke="#f4ead0" stroke-width="2.5"/></g><path d="M186 150H240M228 138l14 12-14 12" fill="none" stroke="#15220f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M396 150 296 78M396 150 496 78M396 150 296 222M396 150 496 222" stroke="#15220f" stroke-width="4"/>${[[256,56],[456,56],[256,200],[456,200]].map(p=>bx(p[0],p[1],80,44,'#8fd0a5',6)+bx(p[0],p[1],80,14,'#1d4a33',6)).join('')}${bx(342,112,108,76,'#e0a93e',6)}${bx(342,112,108,18,'#15220f',6)}${say(396,162,'Faits','Facts','text-anchor="middle"')}${say(96,268,'Cube','Cube','text-anchor="middle"')}${say(396,282,'Modèle tabulaire','Tabular model','text-anchor="middle"')}`],
-crop:['#2f7a4a',`<path d="M-10 300C60 170 90 120 60-10H-10Z" fill="#256640"/><path d="M570 300C480 210 480 90 540-10H570Z" fill="#256640"/>${bx(196,18,168,300,'#0a1912',24)}${bx(206,30,148,280,'#d8e3b0',15)}<path d="M280 206V148" stroke="#1d4a33" stroke-width="6"/><path d="M280 186C216 176 214 104 280 56 346 104 344 176 280 186Z" fill="#3d9458"/><path d="M280 184V74M280 154l-32-22M280 154l32-22M280 122l-24-18M280 122l24-18" stroke="#1d4a33" stroke-width="3" fill="none"/><circle cx="304" cy="136" r="12" fill="#8a5a34"/><circle cx="262" cy="112" r="7" fill="#8a5a34"/><path d="M220 70V50H240M320 50H340V70M340 176V196H320M240 196H220V176" fill="none" stroke="#fff" stroke-width="5"/><path class="scan" d="M218 60H342" stroke="#f1cd76" stroke-width="4"/>${bx(218,216,124,36,'#f1cd76',8)}${say(280,240,'Diagnostic','Diagnosis','text-anchor="middle"')}${bx(218,262,124,9,'#8fb08a')}${bx(218,279,84,9,'#8fb08a')}`],
-net:['#e09a7c',`<path d="M280 150 110 80M280 150 450 80M280 150 110 224M280 150 450 224" stroke="#15220f" stroke-width="4" stroke-dasharray="7 7"/>${[[42,52,'Données','Data'],[382,52,'Entraînement','Training'],[42,196,'Identité','Identity'],[382,196,'Prédiction','Prediction']].map(b=>bx(b[0],b[1],136,56,'#f4ead0',8)+say(b[0]+68,b[1]+34,b[2],b[3],'text-anchor="middle" font-size="16"')).join('')}<path d="M280 88 334 119V181L280 212 226 181V119Z" fill="#15220f"/><text x="280" y="156" text-anchor="middle" fill="#f1cd76">ML.NET</text>`],
-fraud:['#143524',`${Array.from({length:74},(_,i)=>{const a=i*2.4,r=9.4*Math.sqrt(i);return`<circle cx="${(270+r*1.75*Math.cos(a)).toFixed()}" cy="${(158+r*Math.sin(a)).toFixed()}" r="5.5" fill="#8fd0a5"/>`}).join('')}${[[474,62],[72,78],[486,236]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#f1cd76"/><circle class="ring" cx="${p[0]}" cy="${p[1]}" r="21" fill="none" stroke="#f1cd76" stroke-width="4"/>`).join('')}${say(462,112,'À vérifier','To check','text-anchor="middle" fill="#f1cd76"')}${say(270,284,'Comportement habituel','Usual behaviour','text-anchor="middle" fill="#cfe6d4"')}`]};
-$('list').innerHTML=P.map(p=>`<article class="proj" id="p-${p.id}" data-k="${p.k}"><svg viewBox="0 0 560 300" style="background:${ART[p.id][0]}" aria-hidden="true">${ART[p.id][1]}</svg><h3>${t(...p.n)}</h3><small class="${p.w?'wip':''}">${t(...p.s)}</small><p class="q">${t(...p.q)}</p><p class="d">${t(...p.d)}</p><div class="steps">${p.f.map(x=>`<span class="n">${t(...x)}</span>`).join('<i></i>')}</div></article>`).join('');
+ml:`<path d="M40 250H524" stroke="#15220f" stroke-width="3"/><path d="M330 158C380 120 440 96 520 56V148C450 152 390 168 330 176Z" fill="#fff" opacity=".55"/><path d="M40 214C80 206 96 170 140 178S200 222 244 190 296 150 330 166" fill="none" stroke="#15220f" stroke-width="6" stroke-linecap="round"/><path d="M330 166C390 146 450 122 520 100" fill="none" stroke="#b8432f" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 13"/><path d="M330 60V250" stroke="#15220f" stroke-width="2" stroke-dasharray="5 6"/>${[70,120,170,220,270,320].map((x,i)=>`<g transform="translate(${x} 250)"><path d="M0 0V-${18+i*3}" stroke="#2f7a4a" stroke-width="4"/><path d="M0-8q-12-2-13-14 12 2 13 14M0-8q12-2 13-14-12 2-13 14" fill="#2f7a4a"/></g>`).join('')}${say(40,46,'Récolte mesurée','Measured harvest')}${say(346,46,'Prévision','Forecast','fill="#8c2f20"')}<text x="40" y="280" font-size="16">Python</text><text x="284" y="280" font-size="16" text-anchor="middle">ONNX</text><text x="524" y="280" font-size="16" text-anchor="end">.NET</text>`,
+cdc:`${grid(36,64,[1,3],'#3d6b52','#f1cd76')}${grid(354,64,[1,3],'#2b4a39','#f1cd76')}<path d="M206 124H354M206 192H354" stroke="#0f2a1b" stroke-width="3" stroke-dasharray="6 7"/><g class="mv">${bx(216,113,36,22,'#fff6d8',3)}${bx(216,181,36,22,'#fff6d8',3)}</g>${say(36,46,'Base ERP','ERP database')}${say(354,46,'Entrepôt','Warehouse')}${say(280,284,'Seules les lignes modifiées circulent','Only changed rows travel','text-anchor="middle" font-size="16"')}`,
+tab:`<g transform="translate(96 150)"><path d="M0-72 66-38V38L0 74-66 38V-38Z" fill="#1d4a33"/><path d="M0-72 66-38 0-4-66-38Z" fill="#8fd0a5"/><path d="M0-4 66-38V38L0 74Z" fill="#2f7a4a"/><path d="M-33-55 33-21V56M33-55-33-21V56M-66 0 0 35 66 0" fill="none" stroke="#f4ead0" stroke-width="2.5"/></g><path d="M186 150H240M228 138l14 12-14 12" fill="none" stroke="#15220f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M396 150 296 78M396 150 496 78M396 150 296 222M396 150 496 222" stroke="#15220f" stroke-width="4"/>${[[256,56],[456,56],[256,200],[456,200]].map(p=>bx(p[0],p[1],80,44,'#8fd0a5',6)+bx(p[0],p[1],80,14,'#1d4a33',6)).join('')}${bx(342,112,108,76,'#e0a93e',6)}${bx(342,112,108,18,'#15220f',6)}${say(396,162,'Faits','Facts','text-anchor="middle"')}${say(96,268,'Cube','Cube','text-anchor="middle"')}${say(396,282,'Modèle tabulaire','Tabular model','text-anchor="middle"')}`,
+crop:`<path d="M-10 300C60 170 90 120 60-10H-10Z" fill="#dfe3bd"/><path d="M570 300C480 210 480 90 540-10H570Z" fill="#dfe3bd"/>${bx(196,18,168,300,'#0a1912',24)}${bx(206,30,148,280,'#d8e3b0',15)}<path d="M280 206V148" stroke="#1d4a33" stroke-width="6"/><path d="M280 186C216 176 214 104 280 56 346 104 344 176 280 186Z" fill="#3d9458"/><path d="M280 184V74M280 154l-32-22M280 154l32-22M280 122l-24-18M280 122l24-18" stroke="#1d4a33" stroke-width="3" fill="none"/><circle cx="304" cy="136" r="12" fill="#8a5a34"/><circle cx="262" cy="112" r="7" fill="#8a5a34"/><path d="M220 70V50H240M320 50H340V70M340 176V196H320M240 196H220V176" fill="none" stroke="#fff" stroke-width="5"/><path class="scan" d="M218 60H342" stroke="#f1cd76" stroke-width="4"/>${bx(218,216,124,36,'#f1cd76',8)}${say(280,240,'Diagnostic','Diagnosis','text-anchor="middle"')}${bx(218,262,124,9,'#8fb08a')}${bx(218,279,84,9,'#8fb08a')}`,
+net:`<path d="M280 150 110 80M280 150 450 80M280 150 110 224M280 150 450 224" stroke="#15220f" stroke-width="4" stroke-dasharray="7 7"/>${[[42,52,'Données','Data'],[382,52,'Entraînement','Training'],[42,196,'Identité','Identity'],[382,196,'Prédiction','Prediction']].map(b=>bx(b[0],b[1],136,56,'#bfe0c8',8)+say(b[0]+68,b[1]+34,b[2],b[3],'text-anchor="middle" font-size="16"')).join('')}<path d="M280 88 334 119V181L280 212 226 181V119Z" fill="#15220f"/><text x="280" y="156" text-anchor="middle" fill="#f1cd76">ML.NET</text>`,
+fraud:`${Array.from({length:74},(_,i)=>{const a=i*2.4,r=9.4*Math.sqrt(i);return`<circle cx="${(270+r*1.75*Math.cos(a)).toFixed()}" cy="${(158+r*Math.sin(a)).toFixed()}" r="5.5" fill="#2f7a4a"/>`}).join('')}${[[474,62],[72,78],[486,236]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#b8432f"/><circle class="ring" cx="${p[0]}" cy="${p[1]}" r="21" fill="none" stroke="#b8432f" stroke-width="4"/>`).join('')}${say(462,112,'À vérifier','To check','text-anchor="middle" fill="#b8432f"')}${say(270,284,'Comportement habituel','Usual behaviour','text-anchor="middle"')}`};
+$('list').innerHTML=P.map(p=>`<article class="proj" id="p-${p.id}" data-k="${p.k}"><svg viewBox="0 0 560 300" aria-hidden="true">${ART[p.id]}</svg><div class="t"><h3>${t(...p.n)}</h3><small class="${p.w?'wip':''}">${t(...p.s)}</small></div><dl class="q"><dt>${t('Problème','Problem')}</dt><dd>${t(...p.q)}</dd></dl><dl><dt>${t('Approche','Approach')}</dt><dd>${t(...p.d)}</dd></dl><div class="steps">${p.f.map(x=>`<span class="n">${t(...x)}</span>`).join('<i></i>')}</div></article>`).join('');
 
 const chips=(el,opts,fn)=>{el.innerHTML=opts.map((o,i)=>`<button type="button" data-v="${o[0]}" aria-pressed="${!i}">${t(o[1],o[2])}</button>`).join('');
  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of el.children)x.setAttribute('aria-pressed',x===b);fn(b.dataset.v)}};
@@ -459,7 +471,7 @@ const paint=()=>{const w0=map.clientWidth;if(!w0)return;
   const cwid=c=>Math.max(...c.map(x=>x.w)),tot=cells.reduce((a,c)=>a+cwid(c),0),aim=Math.min(cw,tot/Math.ceil(tot/cw*1.06)),rows=[];let r=[],sum=0;
   for(const c of cells){const v=cwid(c);if(r.length&&(sum+v>cw||sum+v/2>aim)){rows.push({r,sum});r=[];sum=0}r.push(c);sum+=v}
   rows.push({r,sum});
-  return rows.map((o,j)=>({...o,cwid,h:o.r.some(c=>c.length>1)?104+j%3*9:62+j%3*9}))};
+  return rows.map((o,j)=>({...o,cwid,h:o.r.some(c=>c.length>1)?(one?104:88)+j%3*8:(one?62:50)+j%3*8}))};
  const cols=(one?[['de','bi','ml','yard','gen','dev','ops'].filter(k=>k==='yard'?!only:!only||only.has(k))]:[['de','bi','ops'],['ml','yard','gen','dev']]).map(z=>z.map(k=>({k,rows:k==='yard'?[]:plan(k)})));
  const fix=c=>c.reduce((a,z)=>a+(z.k==='yard'?YARD:TOP),0),var_=c=>c.reduce((a,z)=>a+z.rows.reduce((b,r)=>b+r.h,0),0);
  const H=Math.max(...cols.map(c=>fix(c)+var_(c)))+M*2+14;
@@ -515,7 +527,7 @@ if(innerWidth<600)$('domains').children[1].click();else pick('de',0);
 const mo=new ResizeObserver(()=>{if(map.clientWidth!==+map.firstChild?.getAttribute?.('width'))paint()});mo.observe(map);
 document.fonts?.ready.then(paint);
 
-$('links').innerHTML=Object.entries(CONTACT).filter(e=>e[1]).map(([k,v])=>`<a href="${k==='Email'?'mailto:'+v:v}">${k==='Email'?v:k}</a>`).join('');
+$('links').innerHTML=Object.entries(CONTACT).filter(e=>e[1]).map(([k,v])=>`<a href="${k==='Email'?'mailto:'+v:v}"><small>${k}</small><b>${v.replace(/^https:..(www.)?/,'')}</b></a>`).join('');
 
 const setLang=l=>{root.dataset.lang=root.lang=l;const b=$('lang');b.textContent=l==='fr'?'EN':'FR';b.setAttribute('aria-label',l==='fr'?'Switch to English':'Passer en français');try{localStorage.setItem('lang',l)}catch{}};
 let l0;try{l0=localStorage.getItem('lang')}catch{}
@@ -540,13 +552,16 @@ $('b-copy').onclick=async()=>{const m=compose();
 const flow=$('flow'),lit=()=>{const r=flow.getBoundingClientRect(),h=innerHeight,p=Math.max(0,Math.min(1,(h*.85-r.top)/(h*.35+r.height*.5)));flow.style.setProperty('--p',p);[...flow.children].forEach((x,i)=>x.classList.toggle('on',p>i/4))};
 addEventListener('scroll',lit,{passive:true});addEventListener('resize',lit);lit();
 
+const so=new IntersectionObserver(es=>es.forEach(e=>{const a=$('nav').querySelector(`[href="#${e.target.id}"]:not(.m)`);if(a)e.isIntersecting?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -54% 0px'});
+document.querySelectorAll('section[id]').forEach(x=>so.observe(x));
+
 // Field: crop rows in perspective, light travelling from the horizon to the viewer
 const cv=$('cv'),c=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');
 let W=0,H=0,base,seen=true,raf=0;const N=30;
-const X=(k,z)=>W*.58+k*(W/30+z*W/5.2), Y=z=>z*H;
+const X=(k,z)=>(W/2+.081*Math.min(1160,W-40))+k*(W/30+z*W/5.2), Y=z=>z*H;
 const mix=(a,b,z)=>`rgb(${a.map((v,i)=>v+(b[i]-v)*z|0)})`;
 const build=()=>{const r=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;c.setTransform(r,0,0,r,0,0);
- const lit2=b=>{b.save();b.translate(W*.58,0);b.scale(1,H*1.15/Math.min(W*.42,460));const R=Math.min(W*.42,460),q=b.createRadialGradient(0,0,0,0,0,R);q.addColorStop(0,'#ffc56acc');q.addColorStop(.45,'#e9a84a66');q.addColorStop(1,'#e9a84a00');b.fillStyle=q;b.fillRect(-R,0,2*R,R);b.restore()};
+ const lit2=b=>{b.save();b.translate((W/2+.081*Math.min(1160,W-40)),0);b.scale(1,H*1.15/Math.min(W*.42,460));const R=Math.min(W*.42,460),q=b.createRadialGradient(0,0,0,0,0,R);q.addColorStop(0,'#ffc56acc');q.addColorStop(.45,'#e9a84a66');q.addColorStop(1,'#e9a84a00');b.fillStyle=q;b.fillRect(-R,0,2*R,R);b.restore()};
  base=document.createElement('canvas');base.width=cv.width;base.height=cv.height;const b=base.getContext('2d');b.setTransform(r,0,0,r,0,0);
  const g=b.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3f6a3e');g.addColorStop(.25,'#1f4a30');g.addColorStop(1,'#0c2016');b.fillStyle=g;b.fillRect(0,0,W,H);lit2(b);
  for(let k=-N;k<=N;k++){b.fillStyle='#07140d66';b.beginPath();b.moveTo(X(k+.28,0),0);b.lineTo(X(k+.72,0),0);b.lineTo(X(k+.72,1),H);b.lineTo(X(k+.28,1),H);b.fill();
