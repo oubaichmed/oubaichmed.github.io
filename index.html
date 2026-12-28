@@ -118,14 +118,13 @@ header nav .m{display:block;border:0;color:var(--wheat)}}
 
 <style>
 .facts{background:var(--deep);border-bottom:1px solid var(--line)}
-.facts .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-block:40px}
+.facts .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-block:40px}
 .facts .in>div{padding-inline:28px;border-left:1px solid var(--line)}.facts .in>div:first-child{padding-left:0;border:0}
 .facts b{display:block;font-size:clamp(30px,3.4vw,42px);font-stretch:112%;font-weight:800;color:var(--wheat);line-height:1}
 .facts div div{margin-top:10px;font-size:16px;line-height:1.4;color:var(--soft)}
-@media(max-width:760px){.facts .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}.facts .in>div{padding:0;border:0}}
+@media(max-width:760px){.facts .in{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}.facts .in>div{padding:0;border:0}}
 </style>
 <section class="facts"><div class="in">
-  <div><b>15</b><div><span lang="fr">développeurs dans l’équipe que je dirige</span><span lang="en">developers in the team I lead</span></div></div>
   <div><b>50+</b><div><span lang="fr">entreprises agricoles servies par la plateforme</span><span lang="en">agricultural companies served by the platform</span></div></div>
   <div><b><span lang="fr">10 000+</span><span lang="en">10,000+</span></b><div><span lang="fr">utilisateurs simultanés à supporter</span><span lang="en">concurrent users to support</span></div></div>
   <div><b><span lang="fr">99,9 %</span><span lang="en">99.9%</span></b><div><span lang="fr">de disponibilité exigée</span><span lang="en">uptime required</span></div></div>
@@ -301,7 +300,7 @@ h2{font-size:29px}
 .sky h1{font-size:33px}.sky p{margin-bottom:18px}
 .cta{flex-wrap:nowrap}.cta .btn{flex:1 1 auto;justify-content:center;padding:10px 12px;font-size:15px;text-align:center}
 .field{min-height:max(360px,calc(100svh - 470px));max-height:470px}
-.facts b{font-size:clamp(28px,8.6vw,36px);white-space:nowrap}.facts .in{gap:24px 18px;padding-block:30px}.facts .in>div{padding:0;border:0}
+.facts b{font-size:clamp(28px,8.6vw,36px);white-space:nowrap}.facts .in{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:28px}.facts .in>div{display:grid;grid-template-columns:148px minmax(0,1fr);gap:14px;align-items:center}.facts div div{margin:0}.facts .in>div{padding:0;border:0}
 .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:4px 20px;scrollbar-width:none;overscroll-behavior-x:contain}
 .chips::-webkit-scrollbar{display:none}.chips button{flex:none}
 #list{gap:20px}
