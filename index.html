@@ -185,7 +185,7 @@ header nav .m{display:block;border:0;color:var(--wheat)}}
 </div></section>
 
 <style>
-.map{display:grid;grid-template-columns:minmax(0,2.9fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.map{margin-top:28px}
 .lots{background:#234d34;border:4px solid #ead9ab;border-radius:6px;overflow:hidden}
 .lots svg{display:block;font-family:Archivo,Arial,sans-serif}
 .zone text{font-weight:800;font-stretch:112%;paint-order:stroke;stroke:#234d34;stroke-width:6px;stroke-linejoin:round}
@@ -198,20 +198,26 @@ header nav .m{display:block;border:0;color:var(--wheat)}}
 .tools{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px 40px;align-items:end;margin-top:28px}.tools .chips{margin-top:0}
 .find{display:block;font-weight:700;font-size:15px}
 .find input{display:block;width:min(420px,100%);margin-top:8px;min-height:48px;padding:10px 16px;border:2px solid #5b7a67;border-radius:8px;background:var(--deep);color:var(--ink);font:16px Archivo,sans-serif}
-.panel{background:var(--deep);border-radius:6px;padding:28px;position:sticky;top:92px;min-height:280px}
-.panel h3{margin-bottom:6px}.panel p{color:var(--soft)}.panel p.u{color:var(--ink);margin-top:14px}
-.panel a{display:block;padding:12px 0;border-top:2px solid var(--line);font-weight:600}
-.panel div{margin-top:18px}
+.panel{position:sticky;bottom:12px;z-index:3;display:grid;grid-template-columns:230px minmax(0,1fr) auto;gap:2px 32px;align-items:center;margin-top:14px;padding:18px 24px;background:var(--deep);border:1px solid #42654f;border-radius:8px;box-shadow:0 10px 30px #0008}
+.panel h3{align-self:end}.panel h3+p{grid-row:2;align-self:start;font-size:15px;color:var(--soft)}
+.panel .u{grid-column:2;grid-row:1/3}
+.panel div{grid-column:3;grid-row:1/3;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:400px}
+.panel a{padding:9px 14px;border:1px solid #42654f;border-radius:8px;font-size:15px;font-weight:600;text-decoration:none}.panel a:hover{border-color:var(--wheat)}
+.more{margin-top:44px}.more>h3{padding-bottom:16px;border-bottom:1px solid var(--line)}
+#more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;margin-top:24px}
+#more h3{font-size:16px;margin-bottom:8px}#more section>div{display:flex;flex-wrap:wrap;gap:2px 16px}
+#more button{min-height:36px;padding:0;border:0;background:none;color:var(--soft);font:500 16px Archivo,sans-serif;cursor:pointer;transition:opacity .2s}
+#more button:hover{color:var(--ink)}#more button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px var(--wheat)}#more .off{opacity:.3}
 @media(max-width:820px){.tools{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.map{grid-template-columns:minmax(0,1fr)}.map{display:block}.panel{bottom:10px;top:auto;min-height:0;margin-top:20px;padding:18px 20px;border:2px solid #42654f}.panel p.u{margin-top:8px}.panel div{margin-top:10px}.panel a{padding:8px 0}}
+@media(max-width:820px){.panel{grid-template-columns:minmax(0,1fr)}.panel h3,.panel h3+p,.panel .u,.panel div{grid-column:1;grid-row:auto}.panel div{justify-content:flex-start;max-width:none;margin-top:8px}#more{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band" id="skills"><div class="in">
-  <div class="head"><h2><span lang="fr">Compétences</span><span lang="en">Skills</span></h2><p><span lang="fr">Une ferme, six domaines, un champ par technologie. Choisissez un champ pour voir ce que j’en fais.</span><span lang="en">One farm, six domains, one field per technology. Pick a field to see what I do with it.</span></p></div>
+  <div class="head"><h2><span lang="fr">Compétences</span><span lang="en">Skills</span></h2><p><span lang="fr">Six domaines, et mes technologies principales. Choisissez un champ pour voir ce que j’en fais.</span><span lang="en">Six domains and my main technologies. Pick a field to see what I do with it.</span></p></div>
   <div class="tools">
   <div class="chips" id="domains" role="group" aria-label="Domains"></div>
   <label class="find" for="b-find"><span lang="fr">Chercher une technologie</span><span lang="en">Find a technology</span><input type="search" id="b-find" autocomplete="off"></label>
   </div>
-  <div class="map"><div><p id="none" hidden><span lang="fr">Rien sous ce nom ici. Posez-moi la question dans le formulaire de contact.</span><span lang="en">Nothing under that name here. Ask me in the contact form.</span></p><div class="lots" id="lots"></div></div><aside class="panel" id="panel" aria-live="polite"></aside></div>
+  <div class="map"><div><p id="none" hidden><span lang="fr">Rien sous ce nom ici. Posez-moi la question dans le formulaire de contact.</span><span lang="en">Nothing under that name here. Ask me in the contact form.</span></p><div class="lots" id="lots"></div></div><aside class="panel" id="panel" aria-live="polite"></aside><div class="more"><h3><span lang="fr">Autres technologies</span><span lang="en">Other technologies</span></h3><div id="more"></div></div></div>
 </div></section>
 
 <style>
@@ -305,7 +311,8 @@ h2{font-size:29px}
 .steps{gap:6px;font-size:14px}.steps i{display:none}.steps span.n{padding:6px 11px}
 .lots{border-width:4px;margin-inline:-10px}
 .find input{width:100%}
-.panel{margin-inline:-10px;padding:12px 16px 13px;bottom:6px;box-shadow:0 8px 24px #000a}
+#more{grid-template-columns:minmax(0,1fr)}#more .away{display:none}#more button{min-height:44px}
+.panel{display:block;margin-inline:-10px;padding:12px 16px 13px;bottom:6px;box-shadow:0 8px 24px #000a}
 .panel h3{font-size:19px;margin:0}.panel h3+p{display:none}
 .panel p.u{font-size:15px;line-height:1.4;margin-top:4px}
 .panel div{display:flex;gap:8px;overflow-x:auto;margin:9px -16px 0;padding-inline:16px;scrollbar-width:none}
@@ -461,30 +468,32 @@ ops:['Architecture, cloud et qualité','Architecture, cloud and quality','#e09a7
 // Farm map: one field per technology, one estate per domain. Rows of fields are laid out flat, then bent by warp().
 const map=$('lots'),pen=document.createElement('canvas').getContext('2d');
 let cur=['de',0],match=null;
+const CORE=new Set(['SQL Server','T-SQL','CDC','SSIS','PostgreSQL','Azure Data Factory','Microsoft Fabric','Databricks','Star schema modelling','SSAS Tabular','DAX','Power BI','SSAS Multidimensional','MDX','Python','ONNX Runtime','Anomaly detection','ML.NET','Scikit-learn','PyTorch','TensorFlow','XGBoost','AI agents','RAG','OpenAI API','Claude API','Azure OpenAI','LangChain','C#','ASP.NET Core','Blazor Server','Entity Framework Core','REST APIs','SignalR','TypeScript','VB.NET','Azure DevOps','Docker','Kubernetes','Clean Architecture','Microservices','Azure App Service','SonarQube']);
+const core=s=>CORE.has(Array.isArray(s[0])?s[0][1]:s[0]);
 const paint=()=>{const w0=map.clientWidth;if(!w0)return;
- const one=w0<600,only=one&&match&&match.size?new Set([...match].map(m=>m.replace(/\d+$/,''))):null,fs=one?14:15,RIV=one?30:92,M=one?10:20,TOP=58,YARD=150;
+ const one=w0<600,tri=w0>=960,G2=46,only=one&&match&&match.size?new Set([...match].map(m=>m.replace(/\d+$/,''))):null,fs=one?14:15,RIV=one?30:92,M=one?10:20,TOP=58,YARD=150;
  pen.font=`700 ${fs}px Archivo,Arial,sans-serif`;
  const len=s=>Math.max(...[s[0]].flat().map(x=>pen.measureText(x).width))+30;
  const warp=(x,y)=>[x+(one?3:6)*Math.sin(y/95+.6)+(one?2:4)*Math.sin(y/43+x/170),y+5*Math.sin(x/120+1)+3*Math.sin(x/57+y/130)];
  const line=pts=>{const o=[];pts.forEach((p,i)=>{const q=pts[i+1];if(!q){o.push(warp(...p));return}const n=Math.max(1,Math.round(Math.hypot(q[0]-p[0],q[1]-p[1])/22));for(let j=0;j<n;j++)o.push(warp(p[0]+(q[0]-p[0])*j/n,p[1]+(q[1]-p[1])*j/n))});return'M'+o.map(p=>p.map(v=>v.toFixed(1)).join()).join('L')};
- const cw=one?w0-2*M-RIV:(w0-2*M-RIV)/2;
- const plan=k=>{const it=D[k][3].map((s,i)=>({i,w:len(s)})),cells=[];
+ const cw=one?w0-2*M-RIV:tri?(w0-2*M-RIV-G2)/3:(w0-2*M-RIV)/2;
+ const plan=k=>{const it=D[k][3].map((s,i)=>({i,w:len(s),c:core(s)})).filter(x=>x.c),cells=[];
   for(let i=0;i<it.length;i++)cells.push(i%5===1||i%5===3?it.slice(i,++i+1):[it[i]]);
   const cwid=c=>Math.max(...c.map(x=>x.w)),tot=cells.reduce((a,c)=>a+cwid(c),0),aim=Math.min(cw,tot/Math.ceil(tot/cw*1.06)),rows=[];let r=[],sum=0;
   for(const c of cells){const v=cwid(c);if(r.length&&(sum+v>cw||sum+v/2>aim)){rows.push({r,sum});r=[];sum=0}r.push(c);sum+=v}
   rows.push({r,sum});
-  return rows.map((o,j)=>({...o,cwid,h:o.r.some(c=>c.length>1)?(one?104:88)+j%3*8:(one?62:50)+j%3*8}))};
- const cols=(one?[['de','bi','ml','yard','gen','dev','ops'].filter(k=>k==='yard'?!only:!only||only.has(k))]:[['de','bi','ops'],['ml','yard','gen','dev']]).map(z=>z.map(k=>({k,rows:k==='yard'?[]:plan(k)})));
+  return rows.map((o,j)=>({...o,cwid,h:o.r.some(c=>c.length>1)?(one?104:98)+j%3*8:(one?62:56)+j%3*8}))};
+ const cols=(one?[['de','bi','ml','yard','gen','dev','ops'].filter(k=>k==='yard'?!only:!only||only.has(k))]:tri?[['de','bi'],['ml','yard','gen'],['dev','ops']]:[['de','bi','ops'],['ml','yard','gen','dev']]).map(z=>z.map(k=>({k,rows:k==='yard'?[]:plan(k)})));
  const fix=c=>c.reduce((a,z)=>a+(z.k==='yard'?YARD:TOP),0),var_=c=>c.reduce((a,z)=>a+z.rows.reduce((b,r)=>b+r.h,0),0);
  const H=Math.max(...cols.map(c=>fix(c)+var_(c)))+M*2+14;
  let land='',fields='',names='',yard='',trees='',seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
  const tree=(x,y,r)=>{const[a,b]=warp(x,y);trees+=`<circle cx="${a+r*.35}" cy="${b+r*.4}" r="${r}" fill="#0a1912" opacity=".35"/><circle cx="${a}" cy="${b}" r="${r}" fill="#2f7a4a"/><circle cx="${a-r*.28}" cy="${b-r*.3}" r="${r*.55}" fill="#57a266"/>`};
  const road=p=>{const d=line(p);land+=`<path d="${d}" stroke="#7d6a43" stroke-width="13"/><path d="${d}" stroke="#ead9ab" stroke-width="9"/>`};
  const rx=one?RIV/2+2:M+cw+RIV/2,river=line([[rx,-20],[rx,H+20]]);let bridge='';
- cols.forEach((c,ci)=>{const x0=one?RIV+M:M+ci*(cw+RIV),k=(H-M*2-14-fix(c))/var_(c);let y=M;
-  if(!one)road(ci?[[x0-13,-20],[x0-13,H+20]]:[[x0+cw+13,-20],[x0+cw+13,H+20]]);
+ cols.forEach((c,ci)=>{const x0=one?RIV+M:M+ci*cw+(ci?RIV:0)+(ci>1?G2:0),xe=tri&&ci===1?x0+cw+G2/2:w0+20,xs=ci>1?x0-G2/2:x0-13,k=(H-M*2-14-fix(c))/var_(c);let y=M;
+  if(!one)road(ci?[[xs,-20],[xs,H+20]]:[[x0+cw+13,-20],[x0+cw+13,H+20]]);
   for(const z of c){
-   if(z.k==='yard'){const ry=y+YARD-20;road([[one?-20:M+cw+13,ry],[w0+20,ry]]);
+   if(z.k==='yard'){const ry=y+YARD-20;road([[one?-20:M+cw+13,ry],[xe,ry]]);
     const[bx,by]=warp(rx,ry);bridge=`<g transform="translate(${bx} ${by})"><rect x="-26" y="-11" width="52" height="22" fill="#8a5a34"/><path d="M-26-11H26M-26 11H26" stroke="#5b3a20" stroke-width="4"/><path d="M-16-9V9M-6-9V9M4-9V9M14-9V9" stroke="#6e4627" stroke-width="2"/></g>`;
     const g=(p,t)=>`<g transform="translate(${x0+cw*p} ${y+YARD-34})">${t}</g>`;
     yard+=g(.03,'<path d="M6 0H76L88-6H18Z" fill="#0a1912" opacity=".35"/><path d="M0 0V-38L34-66 68-38V0Z" fill="#b8432f"/><path d="M-6-36 34-70 74-36 68-31 34-60 0-31Z" fill="#f4ead0"/><path d="M20 0V-28H48V0Z" fill="#8c2f20" stroke="#f4ead0" stroke-width="3"/><path d="M20 0 48-28M20-28 48 0" stroke="#f4ead0" stroke-width="3"/><path d="M84 0V-62a13 13 0 0 1 26 0V0Z" fill="#c9d2cf"/><path d="M97 0V-75a13 13 0 0 1 13 13V0Z" fill="#94a3a0"/><path d="M84-44H110M84-24H110" stroke="#75847f" stroke-width="2"/>')
@@ -492,8 +501,8 @@ const paint=()=>{const w0=map.clientWidth;if(!w0)return;
      +g(one?.68:.63,'<ellipse cx="22" cy="-14" rx="32" ry="14" fill="#2f7f95"/><ellipse cx="22" cy="-16" rx="30" ry="12" fill="#7cc4d3"/><path d="M8-18H22M20-12H38" stroke="#d6f0f2" stroke-width="2"/>')
      +g(.91,'<g transform="translate(0 -44)"><circle r="30" fill="#0a1912" opacity=".55"/><path d="M0-27 6 0 0 27-6 0Z" fill="#f4ead0"/><path d="M0-27 6 0H-6Z" fill="#d5503a"/><path d="M-24 0 0-4 24 0 0 4Z" fill="#c9bd96"/><text y="-33" text-anchor="middle" font-size="14" font-weight="800" fill="#f4ead0">N</text></g>');
     tree(x0+cw*.33,y+64,10);tree(x0+cw*.57,y+58,12);tree(x0+cw*.61,y+74,9);y+=YARD;continue}
-   const d=D[z.k];road(one?[[RIV+M-4,y+45],[w0+20,y+45]]:ci?[[x0-13,y+45],[w0+20,y+45]]:[[-20,y+45],[x0+cw+13,y+45]]);
-   const[tx,ty]=warp(x0+4,y+(one?25:24));names+=['fr','en'].map((l,i)=>`<text lang="${l}" font-size="${one?17:20}" x="${tx}" y="${ty}" fill="${d[2]}">${d[i]}</text>`).join('');
+   const d=D[z.k];road(one?[[RIV+M-4,y+45],[w0+20,y+45]]:ci?[[xs,y+45],[xe,y+45]]:[[-20,y+45],[x0+cw+13,y+45]]);
+   const[tx,ty]=warp(x0+4,y+(one?25:24));names+=['fr','en'].map((l,i)=>`<text lang="${l}" font-size="${one?17:tri?18:w0<800?16:20}" x="${tx}" y="${ty}" fill="${d[2]}">${d[i]}</text>`).join('');
    y+=TOP;const ye=y+z.rows.reduce((a,r)=>a+r.h*k,0);
    z.rows.forEach((o,j)=>{const h=o.h*k,s=cw/o.sum,tl=j?1:0,g=2.5;let x=x0,sl=0;
     o.r.forEach((c,q)=>{const w=o.cwid(c)*s,last=q===o.r.length-1,sr=last?0:((q*3+j*5)%4-1.5)*4,cut=h*(.47+(q+j)%2*.06),cs=((q+j)%3-1)*4;
@@ -509,12 +518,14 @@ const paint=()=>{const w0=map.clientWidth;if(!w0)return;
  const pat=[12,80,102,160,48,132].map((a,i)=>`<pattern id="f${i}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(${a})"><path d="M0 1.5H9" stroke="#0a1912" stroke-opacity=".17" stroke-width="2.6"/></pattern>`).join('')+'<pattern id="f6" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(14)"><circle cx="8" cy="8" r="4" fill="#1d5a35" fill-opacity=".38"/></pattern>';
  map.innerHTML=`<svg width="${w0}" height="${H}" viewBox="0 0 ${w0} ${H}" font-size="${fs}"><defs>${pat}</defs><g fill="none">${`<path d="${river}" stroke="#d9c894" stroke-width="${one?24:42}"/><path d="${river}" stroke="#3d94ab" stroke-width="${one?19:34}"/><path d="${river}" stroke="#7cc4d3" stroke-width="${one?10:20}"/>`}${land}</g>${trees}${bridge}${yard}<g class="zone">${names}</g><g class="fields">${fields}</g></svg>`;
  mark()};
-const mark=()=>map.querySelectorAll('[role=button]').forEach(g=>{const{k,i}=g.dataset,on=cur[0]===k&&cur[1]==i;g.setAttribute('aria-pressed',on);g.classList.toggle('off',!!match&&!match.has(k+i))});
+const mark=()=>{document.querySelectorAll('#lots [data-i],#more [data-i]').forEach(g=>{const{k,i}=g.dataset,on=cur[0]===k&&cur[1]==i;g.setAttribute('aria-pressed',on);g.classList.toggle('off',!!match&&!match.has(k+i))});
+ document.querySelectorAll('#more section').forEach(x=>x.classList.toggle('away',!!match&&![...match].some(m=>m.replace(/\d+$/,'')===x.dataset.k)))};
 const nm=s=>Array.isArray(s[0])?t(...s[0]):s[0].replace('&','&amp;');
 const pick=(k,i)=>{cur=[k,i];const d=D[k],s=d[3][i],ps=s[1].split(' ').filter(Boolean).map(id=>P.find(p=>p.id===id));mark();
  $('panel').innerHTML=`<h3 style="color:${d[2]}">${nm(s)}</h3><p>${t(d[0],d[1])}</p><p class="u">${t(s[2],s[3])}</p>${ps.length?`<div>${ps.map(p=>`<a href="#p-${p.id}">${t(...p.n)}</a>`).join('')}</div>`:''}`};
-const hit=e=>{const g=e.target.closest('[role=button]');if(g)pick(g.dataset.k,+g.dataset.i);return g};
-map.onclick=hit;
+const hit=e=>{const g=e.target.closest('[data-i]');if(g)pick(g.dataset.k,+g.dataset.i);return g};
+map.onclick=$('more').onclick=hit;
+$('more').innerHTML=Object.entries(D).map(([k,d])=>`<section data-k="${k}"><h3 style="color:${d[2]}">${t(d[0],d[1])}</h3><div>${d[3].map((s,i)=>core(s)?'':`<button type="button" data-k="${k}" data-i="${i}">${nm(s)}</button>`).join('')}</div></section>`).join('');
 map.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&hit(e))e.preventDefault()};
 $('panel').onclick=e=>{if(e.target.closest('a'))$('filters').firstChild.click()};
 let dom='all';
