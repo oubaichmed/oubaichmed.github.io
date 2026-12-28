@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mohamed Oubaich | Data &amp; IA, .NET</title>
+<meta name="description" content="Mohamed Oubaich, ingénieur Data et IA basé au Maroc : entrepôts de données, machine learning et applications .NET. English version included.">
+<link rel="canonical" href="https://oubaichmed.github.io/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a1912;--deep:#10271c;--leaf:#1d4a33;--mint:#8fd0a5;--wheat:#f1cd76;--ink:#f4f1e4;--soft:#b9c8bb;--line:#2b4a39}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px)}
+h3{font-size:clamp(22px,2.4vw,29px)}
+p{margin:0;max-width:66ch}
+a{color:inherit;text-underline-offset:4px}
+.in{width:min(1240px,100% - 40px);margin-inline:auto}
+.band{padding-block:clamp(64px,8vw,116px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:99px;border:2px solid var(--wheat);background:var(--wheat);color:#15220f;font:700 16px/1.2 Archivo,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border-color:#5b7a67}
+.btn:hover{filter:brightness(1.1)}
+.todo{border:2px dashed #8aa193;border-radius:12px;color:var(--soft)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[data-lang=fr] [lang=en],[data-lang=en] [lang=fr]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:9;background:#0a1912ee}
+header .in{display:flex;align-items:center;gap:8px 26px;min-height:68px}
+header b{font-stretch:112%;font-weight:800;margin-right:auto;white-space:nowrap}
+header a{text-decoration:none}
+header nav{display:flex;gap:24px}
+header nav a{padding:10px 0;color:var(--soft)}header nav a:hover{color:var(--ink)}
+#lang{min-width:48px;min-height:44px;background:none;border:2px solid #5b7a67;border-radius:99px;color:var(--ink);font:700 15px Archivo,sans-serif;cursor:pointer}
+@media(max-width:820px){header nav{display:none}}
+</style>
+<header><div class="in">
+  <b><a href="#top">Mohamed Oubaich</a></b>
+  <nav>
+    <a href="#method"><span lang="fr">Méthode</span><span lang="en">Method</span></a>
+    <a href="#projects"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+    <a href="#skills"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+    <a href="#path"><span lang="fr">Parcours</span><span lang="en">Background</span></a>
+  </nav>
+  <button id="lang" type="button" aria-label="Switch to English">EN</button>
+  <a class="btn" href="#contact" style="min-height:44px;padding:8px 18px">Contact</a>
+</div></header>
+
+<main id="top">
+<style>
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:min(940px,calc(100vh - 68px));background:linear-gradient(#0a1912,#17402e 30%,#5f7a45 46%,#d9a052 57%)}
+.sky{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;align-items:end;padding-block:clamp(28px,5vh,60px) clamp(28px,5vh,56px)}
+.sky h1{font-size:clamp(34px,4.3vw,54px)}
+.sky p{color:#d5dfd3;margin-bottom:22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.name{display:block;width:min(1500px,100% - 24px);margin-inline:auto;margin-bottom:-2px}
+.name text{fill:#fbf2d9;font:900 139px Archivo,"Arial Black",sans-serif;font-stretch:125%}
+.field{position:relative;flex:1;min-height:clamp(270px,40vh,400px);background:#0e2418;overflow:hidden}
+.field canvas{position:absolute;inset:0;width:100%;height:100%}
+.field span.s{position:absolute;padding:4px 12px;border-radius:99px;background:#0a1912;font-weight:700;white-space:nowrap}
+.stage{position:relative;flex:1;display:flex;flex-direction:column}
+.nm{position:relative}
+.sun{position:absolute;left:58%;bottom:0;width:clamp(130px,23%,350px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,50%);background:linear-gradient(#ffd977,#f08a3c 52%);box-shadow:0 0 70px 26px #f2a24a66}
+.hills{position:absolute;left:0;bottom:0;width:100%;height:62%}
+.name{position:relative}
+.me{position:absolute;bottom:56px;left:calc(50% + .081*min(1500px,100% - 24px));height:calc(100% - 38px);width:auto;transform:translateX(-50%);filter:drop-shadow(0 0 7px #ffd98a99)}
+.me.cast{transform-origin:50% 99%;transform:translateX(-50%) scaleY(-.34) skewX(8deg);filter:brightness(0) blur(3px);opacity:.5}
+.field span.s{z-index:2}
+@media(max-width:760px){.field{min-height:360px}.field span.s{left:5%!important;right:auto!important}.sky{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero">
+  <div class="in sky">
+    <h1><span lang="fr">Ingénieur Data & IA, formé par le .NET d’entreprise</span><span lang="en">Data & AI engineer, built on enterprise .NET</span></h1>
+    <div>
+      <p><span lang="fr">Je transforme les données d’un logiciel métier en rapports fiables et en prédictions utilisables, directement dans l’application.</span><span lang="en">I turn the data inside business software into reports people trust and predictions they can use, right in the application.</span></p>
+      <div class="cta">
+        <a class="btn" href="#contact"><span lang="fr">Décrire votre projet</span><span lang="en">Describe your project</span></a>
+        <a class="btn ghost" href="#projects"><span lang="fr">Voir les projets</span><span lang="en">See the projects</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="stage">
+  <div class="nm"><i class="sun"></i>
+    <svg class="hills" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100V62C120 30 210 26 330 52S560 78 700 46 930 14 1060 40 1160 56 1200 44V100Z" fill="#4d6b3c"/><path d="M0 100V84C140 60 260 66 400 80S700 92 860 72 1100 62 1200 80V100Z" fill="#2c5233"/></svg>
+    <svg class="name" viewBox="0 0 1000 97" aria-hidden="true"><text x="0" y="97" textLength="522" lengthAdjust="spacingAndGlyphs">MOHA</text><text x="640" y="97" textLength="360" lengthAdjust="spacingAndGlyphs">MED</text></svg>
+  </div>
+  <div class="field"><canvas id="cv" aria-hidden="true"></canvas>
+    <span class="s" style="left:6%;top:7%;font-size:14px;color:var(--mint)">Sources</span>
+    <span class="s b" style="left:23%;top:27%;font-size:16px;color:#b5cf97"><span lang="fr">Entrepôt</span><span lang="en">Warehouse</span></span>
+    <span class="s c" style="left:34%;top:50%;font-size:19px;color:#d6ce86"><span lang="fr">Modèle</span><span lang="en">Model</span></span>
+    <span class="s" style="right:6%;top:73%;font-size:23px;color:var(--wheat)"><span lang="fr">Décision</span><span lang="en">Decision</span></span>
+  </div>
+  <img class="me cast" src="me.webp" alt="" aria-hidden="true"><img class="me" src="me.webp" width="430" height="1300" alt="Mohamed Oubaich">
+  </div>
+</section>
+
+<style>
+.facts{background:var(--wheat);color:#15220f}
+.facts .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-block:36px}
+.facts b{display:block;font-size:clamp(34px,4.6vw,58px);font-stretch:112%;font-weight:900;line-height:1}
+.facts div div{margin-top:8px;font-size:16px;line-height:1.4}
+@media(max-width:760px){.facts .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="facts"><div class="in">
+  <div><b>15</b><div><span lang="fr">développeurs dans l’équipe que je dirige</span><span lang="en">developers in the team I lead</span></div></div>
+  <div><b>50+</b><div><span lang="fr">entreprises agricoles servies par la plateforme</span><span lang="en">agricultural companies served by the platform</span></div></div>
+  <div><b><span lang="fr">10 000+</span><span lang="en">10,000+</span></b><div><span lang="fr">utilisateurs simultanés à supporter</span><span lang="en">concurrent users to support</span></div></div>
+  <div><b><span lang="fr">99,9 %</span><span lang="en">99.9%</span></b><div><span lang="fr">de disponibilité exigée</span><span lang="en">uptime required</span></div></div>
+</div></section>
+
+<style>
+.flow{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:56px 0 0;padding:44px 0 0;--p:0}
+.flow::before,.flow::after{content:"";position:absolute;top:8px;left:0;height:6px;border-radius:6px;width:100%;background:var(--leaf)}
+.flow::after{background:linear-gradient(90deg,var(--mint),var(--wheat));transform-origin:0 0;transform:scaleX(var(--p))}
+.flow li{list-style:none;position:relative}
+.flow li::before{content:"";position:absolute;z-index:1;top:-44px;left:0;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--leaf);transition:border-color .4s}
+.flow li.on::before{border-color:var(--c)}
+.flow h3{color:var(--c);margin-bottom:12px}
+.flow p{color:var(--soft)}
+@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr);padding:0 0 0 44px;margin-top:36px}.flow::before,.flow::after{top:0;left:8px;width:6px;height:100%}.flow::after{background:linear-gradient(var(--mint),var(--wheat));transform:scaleY(var(--p))}.flow li::before{top:3px;left:-44px}}
+</style>
+<section class="band" id="method"><div class="in">
+  <h2><span lang="fr">Une seule personne, de la source à la décision</span><span lang="en">One person, from the source to the decision</span></h2>
+  <ul class="flow" id="flow">
+    <li style="--c:#8fd0a5"><h3>Sources</h3><p><span lang="fr">Je capture les changements de votre base SQL Server au fil de l’eau, sans recharger des tables entières.</span><span lang="en">I capture changes in your SQL Server database as they happen, without reloading whole tables.</span></p></li>
+    <li style="--c:#b5cf97"><h3><span lang="fr">Entrepôt</span><span lang="en">Warehouse</span></h3><p><span lang="fr">Je modélise un schéma en étoile et des mesures partagées, pour que chaque rapport donne le même chiffre.</span><span lang="en">I model a star schema and shared measures, so every report gives the same number.</span></p></li>
+    <li style="--c:#d6ce86"><h3><span lang="fr">Modèle</span><span lang="en">Model</span></h3><p><span lang="fr">J’entraîne en Python, j’exporte en ONNX et je sers les prédictions en .NET, là où tourne déjà votre logiciel.</span><span lang="en">I train in Python, export to ONNX and serve predictions in .NET, where your software already runs.</span></p></li>
+    <li style="--c:#f1cd76"><h3><span lang="fr">Décision</span><span lang="en">Decision</span></h3><p><span lang="fr">Je livre le résultat dans l’écran que vos équipes utilisent : rapport, alerte ou réponse d’un agent IA.</span><span lang="en">I deliver the result in the screen your teams already use: a report, an alert or an AI agent’s answer.</span></p></li>
+  </ul>
+</div></section>
+
+<style>
+.work{background:var(--deep)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips button{min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid #42654f;background:none;color:var(--ink);font:600 16px Archivo,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#10271c}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 40px;margin-top:36px}
+.proj[hidden]{display:none}
+.proj svg{display:block;width:100%;border-radius:8px;margin-bottom:24px;font:700 19px Archivo,Arial,sans-serif}
+.mv{animation:mv 2.6s ease-in-out infinite}@keyframes mv{0%{transform:none;opacity:0}20%,75%{opacity:1}100%{transform:translateX(92px);opacity:0}}
+.scan{animation:sc 3s ease-in-out infinite alternate}@keyframes sc{to{transform:translateY(126px)}}
+.proj:target h3{color:var(--wheat)}
+.proj small{display:block;margin:10px 0 18px;font-size:15px;color:var(--mint)}
+.proj small.wip{color:var(--wheat)}
+.proj .q{font-size:clamp(20px,2vw,25px);line-height:1.3;font-weight:600;margin-bottom:14px}
+.proj .d{color:var(--soft)}
+.steps{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:22px;font-size:15px;font-weight:600}
+.steps span.n{padding:7px 14px;border-radius:8px;background:var(--leaf)}
+.steps span.n:last-child{background:var(--wheat);color:#15220f}
+.steps i{align-self:center;width:22px;height:2px;background:#6d917b}
+@media(max-width:820px){#list{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band work" id="projects"><div class="in">
+  <h2><span lang="fr">Chaque projet part d’un problème concret</span><span lang="en">Every project starts from a real problem</span></h2>
+  <div class="chips" id="filters" role="group" aria-label="Filter"></div>
+  <div id="list"></div>
+  <p style="margin-top:44px;font-size:15px;color:var(--soft)"><span lang="fr">Illustrations de principe, sans données réelles.</span><span lang="en">Schematic illustrations, no real data shown.</span></p>
+</div></section>
+
+<style>
+.map{display:grid;grid-template-columns:minmax(0,2.9fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.lots{background:#234d34;border:6px solid #ead9ab;border-radius:6px;overflow:hidden}
+.lots svg{display:block;font-family:Archivo,Arial,sans-serif}
+.zone text{font-weight:800;font-stretch:112%;paint-order:stroke;stroke:#234d34;stroke-width:6px;stroke-linejoin:round}
+.fields g{cursor:pointer;transition:opacity .2s;outline:none}
+.fields text{font-weight:700;fill:#0c1d14;text-anchor:middle;paint-order:stroke;stroke:var(--t);stroke-width:7px;stroke-linejoin:round}
+.edge{fill:none;stroke:#0f2a1b;stroke-width:1.5}
+.fields g:hover .edge{stroke:#fff;stroke-width:3}
+.fields g[aria-pressed=true] .edge,.fields g:focus-visible .edge{stroke:#fff;stroke-width:5}
+.fields .off{opacity:.2}
+.find{display:block;margin-top:24px;font-weight:700}
+.find input{display:block;width:min(420px,100%);margin-top:8px;min-height:48px;padding:10px 16px;border:2px solid #5b7a67;border-radius:8px;background:var(--deep);color:var(--ink);font:16px Archivo,sans-serif}
+.panel{background:var(--deep);border-radius:6px;padding:28px;position:sticky;top:92px;min-height:280px}
+.panel h3{margin-bottom:6px}.panel p{color:var(--soft)}.panel p.u{color:var(--ink);margin-top:14px}
+.panel a{display:block;padding:12px 0;border-top:2px solid var(--line);font-weight:600}
+.panel div{margin-top:18px}
+@media(max-width:900px){.map{grid-template-columns:minmax(0,1fr)}.map{display:block}.panel{bottom:10px;top:auto;min-height:0;margin-top:20px;padding:18px 20px;border:2px solid #42654f}.panel p.u{margin-top:8px}.panel div{margin-top:10px}.panel a{padding:8px 0}}
+</style>
+<section class="band" id="skills"><div class="in">
+  <h2><span lang="fr">Mes compétences</span><span lang="en">My skills</span></h2>
+  <p style="margin-top:16px;color:var(--soft)"><span lang="fr">Une ferme, six domaines, un champ par technologie. Choisissez un champ pour voir ce que j’en fais.</span><span lang="en">One farm, six domains, one field per technology. Pick a field to see what I do with it.</span></p>
+  <label class="find" for="b-find"><span lang="fr">Chercher une technologie</span><span lang="en">Find a technology</span><input type="search" id="b-find" autocomplete="off"></label>
+  <div class="chips" id="domains" role="group" aria-label="Domains"></div>
+  <div class="map"><div><p id="none" hidden><span lang="fr">Rien sous ce nom ici. Posez-moi la question dans le formulaire de contact.</span><span lang="en">Nothing under that name here. Ask me in the contact form.</span></p><div class="lots" id="lots"></div></div><aside class="panel" id="panel" aria-live="polite"></aside></div>
+</div></section>
+
+<style>
+.path{background:var(--deep)}
+.path .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:40px 72px;align-items:start}
+.photo{aspect-ratio:4/5;max-width:420px;overflow:hidden;border-radius:6px;padding:26px 30px 0;background:repeating-linear-gradient(100deg,#0a191214 0 14px,transparent 14px 34px),linear-gradient(#f1cd76,#d9a441)}
+.photo img{display:block;width:100%;height:auto}
+.path article{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;padding-block:28px;border-top:2px solid var(--line)}
+.path article>b{font-size:24px;font-stretch:112%;color:var(--wheat);line-height:1.2}
+.path article p{color:var(--soft);margin-top:8px}
+.path article h3{font-size:22px}
+@media(max-width:820px){.path .in{grid-template-columns:minmax(0,1fr)}.path article{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band path" id="path"><div class="in">
+  <div>
+    <div class="photo"><img src="me.webp" alt="" loading="lazy"></div>
+  </div>
+  <div>
+    <h2><span lang="fr">Du terrain au modèle</span><span lang="en">From the field to the model</span></h2>
+    <p style="margin:18px 0 28px;color:var(--soft)"><span lang="fr">Basé au Maroc, je travaille en arabe, en français et en anglais, aux heures de bureau européennes.</span><span lang="en">Based in Morocco, I work in Arabic, French and English, during European office hours.</span></p>
+    <article><b><span lang="fr">Depuis 2019</span><span lang="en">Since 2019</span></b><div><h3><span lang="fr">Éditeur d’ERP agricole, Maroc</span><span lang="en">Agricultural ERP publisher, Morocco</span></h3><p><span lang="fr">Développeur .NET, puis développeur senior et spécialiste IA. Je dirige 15 développeurs, dont 10 seniors, sur un ERP agricole en Blazor et ASP.NET Core.</span><span lang="en">.NET developer, then senior developer and AI specialist. I lead 15 developers, 10 of them senior, on an agricultural ERP built with Blazor and ASP.NET Core.</span></p></div></article>
+    <article><b>2026–2027</b><div><h3><span lang="fr">École Polytechnique d’Agadir</span><span lang="en">École Polytechnique d’Agadir</span></h3><p><span lang="fr">Dernière année du cursus d’ingénieur, option Big Data et IA, en parallèle de mon poste.</span><span lang="en">Final year of engineering school, Big Data and AI track, alongside my job.</span></p></div></article>
+    <article><b>2017</b><div><h3><span lang="fr">Deux hackathons nationaux remportés</span><span lang="en">Two national hackathons won</span></h3><p><span lang="fr">Double vainqueur au Maroc la même année.</span><span lang="en">Two wins in Morocco in the same year.</span></p></div></article>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{color-scheme:light;background:var(--wheat);color:#15220f}
+footer .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:44px 56px}
+footer p{margin-top:16px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.links a,.links span.todo{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:99px;font-weight:700}
+.links a{background:#15220f;color:var(--ink);text-decoration:none}
+.links .todo{border-color:#6b5a25;color:#4a3e18}
+form{background:#fdf3d6;border-radius:8px;padding:clamp(20px,3vw,34px);display:grid;gap:18px}
+form label,legend{font-weight:700;padding:0}
+fieldset{border:0;padding:0;margin:0}
+fieldset div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:12px}
+fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:8px 18px;border:2px solid #cdb671;border-radius:10px;font-weight:600;font-size:17px;line-height:1.25;cursor:pointer}
+fieldset label:has(:checked){background:#1d4a33;border-color:#1d4a33;color:#fff}
+fieldset input{accent-color:var(--wheat);width:18px;height:18px;margin:0}
+form input[type=text],textarea{display:block;width:100%;margin-top:8px;padding:12px 14px;border:2px solid #cdb671;border-radius:8px;background:#fff;color:#15220f;font:16px/1.5 Archivo,sans-serif}
+footer :focus-visible{outline-color:#15220f}
+.send{display:flex;flex-wrap:wrap;gap:10px}form .btn{background:#15220f;border-color:#15220f;color:var(--ink);justify-self:start}
+form .btn.alt{background:none;color:#15220f}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:64px;padding-top:20px;border-top:2px solid #cfa94f}
+@media(max-width:820px){footer .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer id="contact"><div class="in band">
+  <div class="g">
+    <div>
+      <h2><span lang="fr">Parlons de vos données</span><span lang="en">Let’s talk about your data</span></h2>
+      <p><span lang="fr">Disponible en freelance, ou en mission pouvant mener à une embauche. Cochez votre besoin, ajoutez deux phrases et envoyez-moi le message.</span><span lang="en">Available for freelance work and contract-to-hire. Tick what you need, add two sentences and send me the message.</span></p>
+      <div class="links" id="links"></div>
+    </div>
+    <form id="brief">
+      <fieldset><legend><span lang="fr">Votre besoin</span><span lang="en">What you need</span></legend><div>
+        <label><input type="checkbox" id="b-etl" checked><span lang="fr">ETL et entrepôt</span><span lang="en">ETL and warehouse</span></label>
+        <label><input type="checkbox" id="b-bi"><span lang="fr">Rapports SSAS / DAX</span><span lang="en">SSAS / DAX reporting</span></label>
+        <label><input type="checkbox" id="b-ml"><span lang="fr">IA dans une app .NET</span><span lang="en">AI in a .NET app</span></label>
+        <label><input type="checkbox" id="b-net"><span lang="fr">Modernisation .NET</span><span lang="en">.NET modernisation</span></label>
+        <label><input type="checkbox" id="b-sql"><span lang="fr">Performance SQL Server</span><span lang="en">SQL Server performance</span></label>
+        <label><input type="checkbox" id="b-pred"><span lang="fr">Prédictions et anomalies</span><span lang="en">Predictions and anomalies</span></label>
+        <label><input type="checkbox" id="b-agent"><span lang="fr">Agents IA et assistants</span><span lang="en">AI agents and assistants</span></label>
+        <label><input type="checkbox" id="b-app"><span lang="fr">Application web Blazor</span><span lang="en">Blazor web application</span></label>
+      </div></fieldset>
+      <label for="b-who"><span lang="fr">Votre nom</span><span lang="en">Your name</span><input type="text" id="b-who" autocomplete="name"></label>
+      <label for="b-msg"><span lang="fr">Votre situation</span><span lang="en">Your situation</span><textarea id="b-msg" rows="4"></textarea></label>
+      <div class="send"><button class="btn" id="b-go"><span lang="fr">Écrire par email</span><span lang="en">Write by email</span></button><button class="btn alt" type="button" id="b-copy"><span lang="fr">Copier le message</span><span lang="en">Copy the message</span></button></div>
+      <output id="b-out" aria-live="polite"></output>
+    </form>
+  </div>
+  <div class="end"><span>© 2026 Mohamed Oubaich</span><a href="#top"><span lang="fr">Retour en haut</span><span lang="en">Back to top</span></a></div>
+</div></footer>
+
+<script>
+{
+// An empty value is not shown.
+const CONTACT={'Email':'mohamedoubaichdev@gmail.com','LinkedIn':'https://www.linkedin.com/in/mohamed-oubaich','GitHub':'https://github.com/oubaichmed','CV':''};
+
+const $=i=>document.getElementById(i), root=document.documentElement;
+const t=(fr,en)=>`<span lang="fr">${fr}</span><span lang="en">${en}</span>`;
+
+const P=[
+{id:'ml',k:'ai',n:['Moteur de machine learning dans un ERP','Machine learning engine inside an ERP'],s:['Livré en décembre 2026','Delivered December 2026'],
+ q:['Comment donner des prédictions à un ERP .NET sans y installer Python ?','How do you give a .NET ERP predictions without putting Python in it?'],
+ d:['Moteur d’entraînement, catalogue de modèles, prédiction et détection d’anomalies. Les premiers cas d’usage visent le rendement et la récolte des fermes. Les agents IA de l’ERP peuvent l’appeler comme un outil.','Training engine, model catalogue, prediction and anomaly detection. The first use cases target farm yield and harvest. The ERP’s AI agents can call it as a tool.'],
+ f:[['Données ERP','ERP data'],['Python','Python'],['ONNX','ONNX'],['Service .NET','.NET service'],['Agent IA','AI agent']]},
+{id:'cdc',k:'data',n:['Pipeline CDC vers l’entrepôt de données','CDC pipeline to the data warehouse'],s:['Livré en décembre 2026','Delivered December 2026'],
+ q:['Comment alimenter l’entrepôt sans relire toute la base à chaque fois ?','How do you feed the warehouse without rereading the whole database each time?'],
+ d:['Capture des changements sur SQL Server, zone de préparation puis fusion dans les tables de faits. J’ai conçu les traitements et encadré un stagiaire sur la réalisation.','Change data capture on SQL Server, a staging area, then merges into the fact tables. I designed the processing and supervised an intern on the build.'],
+ f:[['SQL Server','SQL Server'],['CDC','CDC'],['Préparation','Staging'],['MERGE','MERGE'],['Table de faits','Fact table']]},
+{id:'tab',k:'data',n:['Migration SSAS vers Tabular','SSAS migration to Tabular'],s:['En validation','In validation'],w:1,
+ q:['Comment moderniser le moteur de reporting d’un ERP déjà en production ?','How do you modernise the reporting engine of an ERP already in production?'],
+ d:['Passage du modèle multidimensionnel au modèle tabulaire : schéma en étoile, 30 mesures DAX, traduction des requêtes MDX et couche de services C#. Le modèle est maintenant fiabilisé pour qu’une IA puisse générer du DAX correct.','A move from the multidimensional to the tabular model: star schema, 30 DAX measures, translated MDX queries and a C# service layer. The model is now being hardened so an AI can generate correct DAX.'],
+ f:[['ERP','ERP'],['SSIS','SSIS'],['Schéma en étoile','Star schema'],['DAX','DAX'],['Rapports','Reports']]},
+{id:'crop',k:'ai',n:['CropDoc AI','CropDoc AI'],s:['En développement','In development'],w:1,
+ q:['Comment aider un agriculteur à identifier une maladie depuis une simple photo ?','How can a farmer identify a plant disease from a single photo?'],
+ d:['Application mobile de diagnostic des plantes avec conseils de traitement, conçue pour fonctionner hors ligne en zone rurale. L’entraînement s’appuie sur le jeu de données PlantVillage.','A mobile app that diagnoses plants and suggests treatment, designed to work offline in rural areas. Training is based on the PlantVillage dataset.'],
+ f:[['Photo','Photo'],['React Native','React Native'],['PyTorch','PyTorch'],['Diagnostic','Diagnosis']]},
+{id:'net',k:'app',n:['Plateforme de prédiction ML.NET','ML.NET prediction platform'],s:['Architecture posée, services en cours','Architecture in place, services in progress'],w:1,
+ q:['À quoi ressemble une plateforme de prédiction entièrement en .NET ?','What does a prediction platform look like when it is all .NET?'],
+ d:['Architecture en microservices sous .NET 8, conteneurs Docker et intégration continue avec GitHub Actions. Le service d’entraînement des modèles est la prochaine étape.','A microservice architecture on .NET 8, with Docker containers and continuous integration through GitHub Actions. The model training service comes next.'],
+ f:[['API .NET 8','.NET 8 API'],['Microservices','Microservices'],['ML.NET','ML.NET'],['Prédiction','Prediction']]},
+{id:'fraud',k:'ai',n:['Détection de fraude','Fraud detection'],s:['Projet de démonstration','Demonstration project'],
+ q:['Comment repérer une fraude connue sans manquer un comportement nouveau ?','How do you catch known fraud without missing new behaviour?'],
+ d:['Un ensemble de trois modèles : XGBoost et Random Forest apprennent des cas étiquetés, Isolation Forest signale ce qui sort de l’ordinaire.','An ensemble of three models: XGBoost and Random Forest learn from labelled cases, while Isolation Forest flags whatever looks unusual.'],
+ f:[['Transactions','Transactions'],['3 modèles','3 models'],['Alerte','Alert']]}
+];
+// Schematic picture for each project, viewBox 560 x 300
+const bx=(x,y,w,h,f,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const say=(x,y,fr,en,a='')=>`<text lang="fr" x="${x}" y="${y}" ${a}>${fr}</text><text lang="en" x="${x}" y="${y}" ${a}>${en}</text>`;
+const grid=(x,y,on,c1,c2)=>bx(x,y,170,190,'#0f2a1b',8)+[0,1,2,3,4].map(j=>[0,1,2].map(i=>bx(x+12+i*50,y+14+j*34,44,24,on.includes(j)?c2:c1,3)).join('')).join('');
+const ART={
+ml:['#f1cd76',`<path d="M40 250H524" stroke="#15220f" stroke-width="3"/><path d="M330 158C380 120 440 96 520 56V148C450 152 390 168 330 176Z" fill="#fff" opacity=".55"/><path d="M40 214C80 206 96 170 140 178S200 222 244 190 296 150 330 166" fill="none" stroke="#15220f" stroke-width="6" stroke-linecap="round"/><path d="M330 166C390 146 450 122 520 100" fill="none" stroke="#b8432f" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 13"/><path d="M330 60V250" stroke="#15220f" stroke-width="2" stroke-dasharray="5 6"/>${[70,120,170,220,270,320].map((x,i)=>`<g transform="translate(${x} 250)"><path d="M0 0V-${18+i*3}" stroke="#2f7a4a" stroke-width="4"/><path d="M0-8q-12-2-13-14 12 2 13 14M0-8q12-2 13-14-12 2-13 14" fill="#2f7a4a"/></g>`).join('')}${say(40,46,'Récolte mesurée','Measured harvest')}${say(346,46,'Prévision','Forecast','fill="#8c2f20"')}<text x="40" y="280" font-size="16">Python</text><text x="284" y="280" font-size="16" text-anchor="middle">ONNX</text><text x="524" y="280" font-size="16" text-anchor="end">.NET</text>`],
+cdc:['#8fd0a5',`${grid(36,64,[1,3],'#3d6b52','#f1cd76')}${grid(354,64,[1,3],'#2b4a39','#f1cd76')}<path d="M206 124H354M206 192H354" stroke="#0f2a1b" stroke-width="3" stroke-dasharray="6 7"/><g class="mv">${bx(216,113,36,22,'#fff6d8',3)}${bx(216,181,36,22,'#fff6d8',3)}</g>${say(36,46,'Base ERP','ERP database')}${say(354,46,'Entrepôt','Warehouse')}${say(280,284,'Seules les lignes modifiées circulent','Only changed rows travel','text-anchor="middle" font-size="16"')}`],
+tab:['#f4ead0',`<g transform="translate(96 150)"><path d="M0-72 66-38V38L0 74-66 38V-38Z" fill="#1d4a33"/><path d="M0-72 66-38 0-4-66-38Z" fill="#8fd0a5"/><path d="M0-4 66-38V38L0 74Z" fill="#2f7a4a"/><path d="M-33-55 33-21V56M33-55-33-21V56M-66 0 0 35 66 0" fill="none" stroke="#f4ead0" stroke-width="2.5"/></g><path d="M186 150H240M228 138l14 12-14 12" fill="none" stroke="#15220f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M396 150 296 78M396 150 496 78M396 150 296 222M396 150 496 222" stroke="#15220f" stroke-width="4"/>${[[256,56],[456,56],[256,200],[456,200]].map(p=>bx(p[0],p[1],80,44,'#8fd0a5',6)+bx(p[0],p[1],80,14,'#1d4a33',6)).join('')}${bx(342,112,108,76,'#e0a93e',6)}${bx(342,112,108,18,'#15220f',6)}${say(396,162,'Faits','Facts','text-anchor="middle"')}${say(96,268,'Cube','Cube','text-anchor="middle"')}${say(396,282,'Modèle tabulaire','Tabular model','text-anchor="middle"')}`],
+crop:['#2f7a4a',`<path d="M-10 300C60 170 90 120 60-10H-10Z" fill="#256640"/><path d="M570 300C480 210 480 90 540-10H570Z" fill="#256640"/>${bx(196,18,168,300,'#0a1912',24)}${bx(206,30,148,280,'#d8e3b0',15)}<path d="M280 206V148" stroke="#1d4a33" stroke-width="6"/><path d="M280 186C216 176 214 104 280 56 346 104 344 176 280 186Z" fill="#3d9458"/><path d="M280 184V74M280 154l-32-22M280 154l32-22M280 122l-24-18M280 122l24-18" stroke="#1d4a33" stroke-width="3" fill="none"/><circle cx="304" cy="136" r="12" fill="#8a5a34"/><circle cx="262" cy="112" r="7" fill="#8a5a34"/><path d="M220 70V50H240M320 50H340V70M340 176V196H320M240 196H220V176" fill="none" stroke="#fff" stroke-width="5"/><path class="scan" d="M218 60H342" stroke="#f1cd76" stroke-width="4"/>${bx(218,216,124,36,'#f1cd76',8)}${say(280,240,'Diagnostic','Diagnosis','text-anchor="middle"')}${bx(218,262,124,9,'#8fb08a')}${bx(218,279,84,9,'#8fb08a')}`],
+net:['#e09a7c',`<path d="M280 150 110 80M280 150 450 80M280 150 110 224M280 150 450 224" stroke="#15220f" stroke-width="4" stroke-dasharray="7 7"/>${[[42,52,'Données','Data'],[382,52,'Entraînement','Training'],[42,196,'Identité','Identity'],[382,196,'Prédiction','Prediction']].map(b=>bx(b[0],b[1],136,56,'#f4ead0',8)+say(b[0]+68,b[1]+34,b[2],b[3],'text-anchor="middle" font-size="16"')).join('')}<path d="M280 88 334 119V181L280 212 226 181V119Z" fill="#15220f"/><text x="280" y="156" text-anchor="middle" fill="#f1cd76">ML.NET</text>`],
+fraud:['#143524',`${Array.from({length:74},(_,i)=>{const a=i*2.4,r=9.4*Math.sqrt(i);return`<circle cx="${(270+r*1.75*Math.cos(a)).toFixed()}" cy="${(158+r*Math.sin(a)).toFixed()}" r="5.5" fill="#8fd0a5"/>`}).join('')}${[[474,62],[72,78],[486,236]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#f1cd76"/><circle class="ring" cx="${p[0]}" cy="${p[1]}" r="21" fill="none" stroke="#f1cd76" stroke-width="4"/>`).join('')}${say(462,112,'À vérifier','To check','text-anchor="middle" fill="#f1cd76"')}${say(270,284,'Comportement habituel','Usual behaviour','text-anchor="middle" fill="#cfe6d4"')}`]};
+$('list').innerHTML=P.map(p=>`<article class="proj" id="p-${p.id}" data-k="${p.k}"><svg viewBox="0 0 560 300" style="background:${ART[p.id][0]}" aria-hidden="true">${ART[p.id][1]}</svg><h3>${t(...p.n)}</h3><small class="${p.w?'wip':''}">${t(...p.s)}</small><p class="q">${t(...p.q)}</p><p class="d">${t(...p.d)}</p><div class="steps">${p.f.map(x=>`<span class="n">${t(...x)}</span>`).join('<i></i>')}</div></article>`).join('');
+
+const chips=(el,opts,fn)=>{el.innerHTML=opts.map((o,i)=>`<button type="button" data-v="${o[0]}" aria-pressed="${!i}">${t(o[1],o[2])}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of el.children)x.setAttribute('aria-pressed',x===b);fn(b.dataset.v)}};
+const show=v=>document.querySelectorAll('.proj').forEach(a=>a.hidden=v!=='all'&&a.dataset.k!==v);
+chips($('filters'),[['all','Tous','All'],['data','Données','Data'],['ai','IA','AI'],['app','Applications .NET','.NET applications']],show);
+
+// name (or [fr,en]), related projects, what I do with it [fr,en]
+const D={de:['Ingénierie des données','Data engineering','#8fd0a5',[
+['SQL Server','cdc tab','Base centrale de l’ERP : conception, optimisation d’index et traitements planifiés.','The ERP’s core database: design, index tuning and scheduled jobs.'],
+['T-SQL','cdc','Procédures de calcul du stock et de sa valorisation au coût moyen pondéré, déployées en production.','Procedures that compute stock and its weighted average cost, deployed to production.'],
+['CDC','cdc','Capture des changements pour alimenter l’entrepôt sans rechargement complet.','Change capture that feeds the warehouse without full reloads.'],
+['SSIS','tab','Chargement de l’entrepôt depuis les bases de l’ERP.','Loading the warehouse from the ERP databases.'],
+['PostgreSQL','','Bases relationnelles pour applications et services Python.','Relational databases for applications and Python services.'],
+['MySQL','','Bases relationnelles pour applications web.','Relational databases for web applications.'],
+['Azure Data Factory','','Orchestration de flux de données entre vos systèmes et Azure.','Orchestrating data flows between your systems and Azure.'],
+['Azure Synapse','','Entrepôt analytique dans le cloud.','Analytical warehouse in the cloud.'],
+['Microsoft Fabric','','Données, transformation et rapports sur une même plateforme.','Data, transformation and reports on a single platform.'],
+['Databricks','','Traitement de gros volumes et préparation des données pour l’IA.','Large-volume processing and data preparation for AI.'],
+['Airflow','','Planification et suivi des pipelines.','Scheduling and monitoring pipelines.'],
+['dbt','','Transformations SQL versionnées et testées.','Versioned, tested SQL transformations.'],
+['MongoDB','','Pipelines d’agrégation pour analyser des journaux de serveur web.','Aggregation pipelines to analyse web server logs.'],
+['Spark','','PySpark : RDD, DataFrame et Spark SQL.','PySpark: RDD, DataFrame and Spark SQL.'],
+['Kafka','crop','Flux de données prévu pour CropDoc AI.','Data streaming planned for CropDoc AI.'],
+['Hadoop','crop','Stockage distribué prévu pour CropDoc AI.','Distributed storage planned for CropDoc AI.']]],
+bi:['BI et modélisation','BI and modelling','#b9dd8f',[
+[['Modélisation en étoile','Star schema modelling'],'cdc tab','Entrepôts à dimensions partagées pour la récolte, la qualité et l’agréage.','Warehouses with shared dimensions for harvest, quality and grading.'],
+[['SSAS multidimensionnel','SSAS Multidimensional'],'tab','Cubes de l’ERP, que je migre vers Tabular.','The ERP’s cubes, which I am migrating to Tabular.'],
+['MDX','tab','Requêtes de reporting existantes, traduites en DAX.','Existing reporting queries, translated to DAX.'],
+['Crystal Reports','','États imprimés de l’ERP, avec formules sur mesure.','The ERP’s printed reports, with custom formulas.'],
+['Power BI','','Tableaux de bord reliés à un modèle de données partagé.','Dashboards connected to a shared data model.'],
+['Power Query','','Import et nettoyage des sources avant le modèle.','Importing and cleaning sources ahead of the model.'],
+['SSAS Tabular','tab','Nouveau moteur de reporting de l’ERP, en validation.','The ERP’s new reporting engine, in validation.'],
+['DAX','tab','30 mesures écrites pour le modèle tabulaire.','30 measures written for the tabular model.']]],
+ml:['Machine learning et vision','Machine learning and vision','#f1cd76',[
+['Python','ml crop fraud','Entraînement des modèles et scripts de données.','Model training and data scripts.'],
+['ONNX Runtime','ml','Exécution en .NET de modèles entraînés en Python.','Running Python-trained models in .NET.'],
+[['Détection d’anomalies','Anomaly detection'],'ml fraud','Intégrée au moteur de machine learning de l’ERP.','Built into the ERP’s machine learning engine.'],
+['TensorFlow','','Réseaux de neurones, de l’entraînement à l’export.','Neural networks, from training to export.'],
+['Keras','','Prototypage rapide de modèles de deep learning.','Fast prototyping of deep learning models.'],
+['OpenCV','','Préparation et analyse d’images.','Image preparation and analysis.'],
+['YOLO','','Détection d’objets dans des images ou des vidéos.','Object detection in images or video.'],
+['ML.NET','net','Socle de la plateforme de prédiction.','The base of the prediction platform.'],
+['Scikit-learn','','Pipelines, recherche d’hyperparamètres et modèles supervisés.','Pipelines, hyperparameter search and supervised models.'],
+['Pandas & NumPy','','Préparation et exploration des données.','Data preparation and exploration.'],
+['PyTorch','crop','Classification des maladies de plantes, en développement.','Plant disease classification, in development.'],
+['XGBoost','fraud','Classement des transactions suspectes.','Scoring suspicious transactions.'],
+['Random Forest','fraud','Deuxième avis dans l’ensemble de modèles.','The second opinion in the model ensemble.'],
+['Isolation Forest','fraud','Repérage des comportements inhabituels.','Spotting unusual behaviour.']]],
+gen:['IA générative et agents','Generative AI and agents','#f0a868',[
+[['Agents IA','AI agents'],'ml','Prédictions exposées comme outils pour les agents de l’ERP.','Predictions exposed as tools for the ERP’s agents.'],
+[['API OpenAI','OpenAI API'],'','Modèles GPT intégrés à une application métier.','GPT models built into business software.'],
+[['API Claude','Claude API'],'','Assistants et agents reliés à vos outils.','Assistants and agents connected to your tools.'],
+['Azure OpenAI','','Modèles de langage hébergés dans votre environnement Azure.','Language models hosted in your Azure environment.'],
+['RAG','','Réponses appuyées sur vos propres documents.','Answers grounded in your own documents.'],
+['LangChain','','Enchaînement de modèles, d’outils et de données.','Chaining models, tools and data.'],
+[['Bases vectorielles','Vector databases'],'','Recherche par le sens, avec Qdrant.','Search by meaning, with Qdrant.'],
+['Ollama','','Modèle de langage local pour trier des offres dans un agent personnel.','A local language model that sorts job listings in a personal agent.']]],
+dev:['Développement','Development','#d8e3b0',[
+['C#','ml tab net','Mon langage principal, sur toute la plateforme ERP.','My main language, across the whole ERP platform.'],
+['ASP.NET Core','ml net','Services et socle web de l’ERP.','The ERP’s services and web foundation.'],
+['Blazor Server','ml tab','Interface de l’ERP, avec les composants Syncfusion.','The ERP’s interface, with Syncfusion components.'],
+['VB.NET','','Maintenance et migration de modules historiques.','Maintaining and migrating legacy modules.'],
+['JavaScript','','Interactions et composants web sur mesure.','Custom web interactions and components.'],
+['TypeScript','','Interfaces web typées, plus simples à maintenir.','Typed web interfaces that are easier to maintain.'],
+['HTML & CSS','','Interfaces adaptées au téléphone comme au bureau.','Interfaces that suit both phone and desktop.'],
+['.NET MAUI','','Applications mobiles et bureau à partir d’un même code C#.','Mobile and desktop apps from one C# codebase.'],
+['Xamarin','','Maintenance d’applications mobiles .NET existantes.','Maintaining existing .NET mobile apps.'],
+['SignalR','','Mises à jour en temps réel dans une application .NET.','Real-time updates in a .NET application.'],
+['Entity Framework Core','','Accès aux données d’une API de diagnostic des plantes.','Data access for a plant diagnosis API.'],
+[['API REST','REST APIs'],'net','API .NET et Node.js, documentées avec Swagger côté .NET.','.NET and Node.js APIs, with Swagger documentation on the .NET side.'],
+['FastAPI','crop','Services Python autour des modèles.','Python services around the models.'],
+['React & Node.js','','Tableau de bord d’analyse de journaux, du serveur à l’interface.','A log analysis dashboard, from server to interface.'],
+['React Native','crop','Application mobile de CropDoc AI, en développement.','The CropDoc AI mobile app, in development.'],
+['Flutter','','Messagerie mobile avec Firebase, projet d’études.','Mobile messaging with Firebase, a study project.'],
+['Laravel','','Forum web complet, projet d’études.','A complete web forum, a study project.']]],
+ops:['Architecture, cloud et qualité','Architecture, cloud and quality','#e09a7c',[
+['Azure DevOps','','Intégration et livraison continues pour l’équipe.','Continuous integration and delivery for the team.'],
+['SonarQube','','Suivi de la qualité du code de l’équipe.','Tracking the team’s code quality.'],
+['IIS','','Déploiement des applications sur Windows Server.','Deploying applications on Windows Server.'],
+['Git','','Gestion de versions au quotidien.','Everyday version control.'],
+['Clean Architecture','','Code métier isolé de la base et de l’interface.','Business code kept apart from database and interface.'],
+['SOLID','','Un code qui évolue sans tout casser.','Code that can change without breaking everything.'],
+['DDD','','Découpage du logiciel selon les métiers de l’entreprise.','Software split along the lines of the business.'],
+['Azure App Service','','Hébergement d’applications .NET dans le cloud.','Hosting .NET applications in the cloud.'],
+['Azure Functions','','Traitements déclenchés à la demande, sans serveur à gérer.','On-demand processing with no server to manage.'],
+['Azure Storage','','Stockage de fichiers et de modèles.','Storage for files and models.'],
+['Kubernetes','','Déploiement et montée en charge de conteneurs.','Deploying and scaling containers.'],
+['Redis','','Cache distribué pour accélérer une application.','Distributed cache to speed up an application.'],
+['RabbitMQ','','Échanges asynchrones entre services.','Asynchronous messaging between services.'],
+['Docker','net','Conteneurs de la plateforme de prédiction.','Containers for the prediction platform.'],
+['GitHub Actions','net','Intégration continue de la plateforme de prédiction.','Continuous integration for the prediction platform.'],
+['Microservices','net','Découpage de la plateforme de prédiction en services.','Splitting the prediction platform into services.'],
+['Grafana','','Conception d’une supervision centralisée pour un parc de serveurs SQL, avec Telegraf et InfluxDB.','Design of central monitoring for a fleet of SQL servers, with Telegraf and InfluxDB.']]]};
+// Farm map: one field per technology, one estate per domain. Rows of fields are laid out flat, then bent by warp().
+const map=$('lots'),pen=document.createElement('canvas').getContext('2d');
+let cur=['de',0],match=null;
+const paint=()=>{const w0=map.clientWidth;if(!w0)return;
+ const one=w0<600,fs=one?14:15,RIV=one?30:92,M=one?10:20,TOP=58,YARD=150;
+ pen.font=`700 ${fs}px Archivo,Arial,sans-serif`;
+ const len=s=>Math.max(...[s[0]].flat().map(x=>pen.measureText(x).width))+30;
+ const warp=(x,y)=>[x+(one?3:6)*Math.sin(y/95+.6)+(one?2:4)*Math.sin(y/43+x/170),y+5*Math.sin(x/120+1)+3*Math.sin(x/57+y/130)];
+ const line=pts=>{const o=[];pts.forEach((p,i)=>{const q=pts[i+1];if(!q){o.push(warp(...p));return}const n=Math.max(1,Math.round(Math.hypot(q[0]-p[0],q[1]-p[1])/22));for(let j=0;j<n;j++)o.push(warp(p[0]+(q[0]-p[0])*j/n,p[1]+(q[1]-p[1])*j/n))});return'M'+o.map(p=>p.map(v=>v.toFixed(1)).join()).join('L')};
+ const cw=one?w0-2*M-RIV:(w0-2*M-RIV)/2;
+ const plan=k=>{const it=D[k][3].map((s,i)=>({i,w:len(s)})),cells=[];
+  for(let i=0;i<it.length;i++)cells.push(i%5===1||i%5===3?it.slice(i,++i+1):[it[i]]);
+  const cwid=c=>Math.max(...c.map(x=>x.w)),tot=cells.reduce((a,c)=>a+cwid(c),0),aim=Math.min(cw,tot/Math.ceil(tot/cw*1.06)),rows=[];let r=[],sum=0;
+  for(const c of cells){const v=cwid(c);if(r.length&&(sum+v>cw||sum+v/2>aim)){rows.push({r,sum});r=[];sum=0}r.push(c);sum+=v}
+  rows.push({r,sum});
+  return rows.map((o,j)=>({...o,cwid,h:o.r.some(c=>c.length>1)?104+j%3*9:62+j%3*9}))};
+ const cols=(one?[['de','bi','ml','yard','gen','dev','ops']]:[['de','bi','ops'],['ml','yard','gen','dev']]).map(z=>z.map(k=>({k,rows:k==='yard'?[]:plan(k)})));
+ const fix=c=>c.reduce((a,z)=>a+(z.k==='yard'?YARD:TOP),0),var_=c=>c.reduce((a,z)=>a+z.rows.reduce((b,r)=>b+r.h,0),0);
+ const H=Math.max(...cols.map(c=>fix(c)+var_(c)))+M*2+14;
+ let land='',fields='',names='',yard='',trees='',seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ const tree=(x,y,r)=>{const[a,b]=warp(x,y);trees+=`<circle cx="${a+r*.35}" cy="${b+r*.4}" r="${r}" fill="#0a1912" opacity=".35"/><circle cx="${a}" cy="${b}" r="${r}" fill="#2f7a4a"/><circle cx="${a-r*.28}" cy="${b-r*.3}" r="${r*.55}" fill="#57a266"/>`};
+ const road=p=>{const d=line(p);land+=`<path d="${d}" stroke="#7d6a43" stroke-width="13"/><path d="${d}" stroke="#ead9ab" stroke-width="9"/>`};
+ const rx=one?RIV/2+2:M+cw+RIV/2,river=line([[rx,-20],[rx,H+20]]);let bridge='';
+ cols.forEach((c,ci)=>{const x0=one?RIV+M:M+ci*(cw+RIV),k=(H-M*2-14-fix(c))/var_(c);let y=M;
+  if(!one)road(ci?[[x0-13,-20],[x0-13,H+20]]:[[x0+cw+13,-20],[x0+cw+13,H+20]]);
+  for(const z of c){
+   if(z.k==='yard'){const ry=y+YARD-20;road([[one?-20:M+cw+13,ry],[w0+20,ry]]);
+    const[bx,by]=warp(rx,ry);bridge=`<g transform="translate(${bx} ${by})"><rect x="-26" y="-11" width="52" height="22" fill="#8a5a34"/><path d="M-26-11H26M-26 11H26" stroke="#5b3a20" stroke-width="4"/><path d="M-16-9V9M-6-9V9M4-9V9M14-9V9" stroke="#6e4627" stroke-width="2"/></g>`;
+    const g=(p,t)=>`<g transform="translate(${x0+cw*p} ${y+YARD-34})">${t}</g>`;
+    yard+=g(.03,'<path d="M6 0H76L88-6H18Z" fill="#0a1912" opacity=".35"/><path d="M0 0V-38L34-66 68-38V0Z" fill="#b8432f"/><path d="M-6-36 34-70 74-36 68-31 34-60 0-31Z" fill="#f4ead0"/><path d="M20 0V-28H48V0Z" fill="#8c2f20" stroke="#f4ead0" stroke-width="3"/><path d="M20 0 48-28M20-28 48 0" stroke="#f4ead0" stroke-width="3"/><path d="M84 0V-62a13 13 0 0 1 26 0V0Z" fill="#c9d2cf"/><path d="M97 0V-75a13 13 0 0 1 13 13V0Z" fill="#94a3a0"/><path d="M84-44H110M84-24H110" stroke="#75847f" stroke-width="2"/>')
+     +g(one?.42:.38,'<path d="M0 0V-32H58V0Z" fill="#f4ead0"/><path d="M40 0V-32H58V0Z" fill="#d8caa4"/><path d="M-7-30 10-56H48L65-30Z" fill="#7a4a30"/><rect x="8" y="-24" width="11" height="11" fill="#4b88a0"/><rect x="25" y="-22" width="12" height="22" fill="#5b3a20"/><rect x="43" y="-24" width="11" height="11" fill="#4b88a0"/><path d="M42-50V-66H50V-50Z" fill="#a8563c"/>')
+     +g(one?.68:.63,'<ellipse cx="22" cy="-14" rx="32" ry="14" fill="#2f7f95"/><ellipse cx="22" cy="-16" rx="30" ry="12" fill="#7cc4d3"/><path d="M8-18H22M20-12H38" stroke="#d6f0f2" stroke-width="2"/>')
+     +g(.91,'<g transform="translate(0 -44)"><circle r="30" fill="#0a1912" opacity=".55"/><path d="M0-27 6 0 0 27-6 0Z" fill="#f4ead0"/><path d="M0-27 6 0H-6Z" fill="#d5503a"/><path d="M-24 0 0-4 24 0 0 4Z" fill="#c9bd96"/><text y="-33" text-anchor="middle" font-size="14" font-weight="800" fill="#f4ead0">N</text></g>');
+    tree(x0+cw*.33,y+64,10);tree(x0+cw*.57,y+58,12);tree(x0+cw*.61,y+74,9);y+=YARD;continue}
+   const d=D[z.k];road(one?[[RIV+M-4,y+45],[w0+20,y+45]]:ci?[[x0-13,y+45],[w0+20,y+45]]:[[-20,y+45],[x0+cw+13,y+45]]);
+   const[tx,ty]=warp(x0+4,y+(one?25:24));names+=['fr','en'].map((l,i)=>`<text lang="${l}" font-size="${one?17:20}" x="${tx}" y="${ty}" fill="${d[2]}">${d[i]}</text>`).join('');
+   y+=TOP;const ye=y+z.rows.reduce((a,r)=>a+r.h*k,0);
+   z.rows.forEach((o,j)=>{const h=o.h*k,s=cw/o.sum,tl=j?1:0,g=2.5;let x=x0,sl=0;
+    o.r.forEach((c,q)=>{const w=o.cwid(c)*s,last=q===o.r.length-1,sr=last?0:((q*3+j*5)%4-1.5)*4,cut=h*(.47+(q+j)%2*.06),cs=((q+j)%3-1)*4;
+     c.forEach((f,n)=>{const two=c.length>1,ya=n?y+cut:y,yb=two&&!n?y+cut:y+h,at=v=>(v-y)/h*2-1,L=v=>x+sl*at(v)+g,R=v=>x+w+sr*at(v)-g;
+      const a1=ya+g+(n?cs:0),a2=ya+g-(n?cs:0),b1=yb-g+(two&&!n?cs:0),b2=yb-g-(two&&!n?cs:0);
+      const p=line([[L(a1),a1],[R(a2),a2],[R(b2),b2],[L(b1),b1],[L(a1),a1]])+'Z',[cx,cy]=warp(x+w/2,(ya+yb)/2),i=f.i;
+      const tone=[`color-mix(in srgb,${d[2]} 88%,#fff)`,d[2],`color-mix(in srgb,${d[2]} 86%,#5c6b2f)`,`color-mix(in srgb,${d[2]} 90%,#8a5a34)`][(i*3+j)%4];
+      const nms=[d[3][i][0]].flat().map(v=>v.replace('&','&amp;'));
+      fields+=`<g role="button" tabindex="0" data-k="${z.k}" data-i="${i}" style="--t:${tone}"><path d="${p}" fill="var(--t)"/><path d="${p}" fill="url(#f${(i*5+j)%7})"/><path class="edge" d="${p}"/>${nms.map((v,m)=>`<text ${nms.length>1?`lang="${['fr','en'][m]}"`:''} x="${cx.toFixed(1)}" y="${(cy+5).toFixed(1)}">${v}</text>`).join('')}</g>`});
+     x+=w;sl=sr});y+=h})}
+ });
+ if(!one)for(let y=30;y<H-10;y+=34+rnd()*46){const s=rnd()<.5?-1:1;tree(rx+s*27,y,5+rnd()*4)}
+ const pat=[12,80,102,160,48,132].map((a,i)=>`<pattern id="f${i}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(${a})"><path d="M0 1.5H9" stroke="#0a1912" stroke-opacity=".17" stroke-width="2.6"/></pattern>`).join('')+'<pattern id="f6" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(14)"><circle cx="8" cy="8" r="4" fill="#1d5a35" fill-opacity=".38"/></pattern>';
+ map.innerHTML=`<svg width="${w0}" height="${H}" viewBox="0 0 ${w0} ${H}" font-size="${fs}"><defs>${pat}</defs><g fill="none">${`<path d="${river}" stroke="#d9c894" stroke-width="${one?24:42}"/><path d="${river}" stroke="#3d94ab" stroke-width="${one?19:34}"/><path d="${river}" stroke="#7cc4d3" stroke-width="${one?10:20}"/>`}${land}</g>${trees}${bridge}${yard}<g class="zone">${names}</g><g class="fields">${fields}</g></svg>`;
+ mark()};
+const mark=()=>map.querySelectorAll('[role=button]').forEach(g=>{const{k,i}=g.dataset,on=cur[0]===k&&cur[1]==i;g.setAttribute('aria-pressed',on);g.classList.toggle('off',!!match&&!match.has(k+i))});
+const nm=s=>Array.isArray(s[0])?t(...s[0]):s[0].replace('&','&amp;');
+const pick=(k,i)=>{cur=[k,i];const d=D[k],s=d[3][i],ps=s[1].split(' ').filter(Boolean).map(id=>P.find(p=>p.id===id));mark();
+ $('panel').innerHTML=`<h3 style="color:${d[2]}">${nm(s)}</h3><p>${t(d[0],d[1])}</p><p class="u">${t(s[2],s[3])}</p>${ps.length?`<div>${ps.map(p=>`<a href="#p-${p.id}">${t(...p.n)}</a>`).join('')}</div>`:''}`};
+const hit=e=>{const g=e.target.closest('[role=button]');if(g)pick(g.dataset.k,+g.dataset.i);return g};
+map.onclick=hit;
+map.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&hit(e))e.preventDefault()};
+$('panel').onclick=e=>{if(e.target.closest('a'))$('filters').firstChild.click()};
+let dom='all';
+const plain=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const sift=()=>{const q=plain($('b-find').value.trim());match=dom==='all'&&!q?null:new Set();let first;
+ if(match)for(const[k,d]of Object.entries(D))d[3].forEach((s,i)=>{if((dom==='all'||dom===k)&&plain([s[0],s[2],s[3]].flat().join(' ')).includes(q)){match.add(k+i);first=first||[k,i]}});
+ $('none').hidden=!match||!!first;if(first)pick(...first);else mark()};
+chips($('domains'),[['all','Toute la ferme','Whole farm'],...Object.entries(D).map(([k,d])=>[k,d[0],d[1]])],v=>{dom=v;sift()});
+$('b-find').oninput=sift;
+pick('de',0);
+const mo=new ResizeObserver(()=>{if(map.clientWidth!==+map.firstChild?.getAttribute?.('width'))paint()});mo.observe(map);
+document.fonts?.ready.then(paint);
+
+$('links').innerHTML=Object.entries(CONTACT).filter(e=>e[1]).map(([k,v])=>`<a href="${k==='Email'?'mailto:'+v:v}">${k==='Email'?v:k}</a>`).join('');
+
+const setLang=l=>{root.dataset.lang=root.lang=l;const b=$('lang');b.textContent=l==='fr'?'EN':'FR';b.setAttribute('aria-label',l==='fr'?'Switch to English':'Passer en français');try{localStorage.setItem('lang',l)}catch{}};
+let l0;try{l0=localStorage.getItem('lang')}catch{}
+setLang(l0||(/^fr/i.test(navigator.language)?'fr':'en'));
+$('lang').onclick=()=>setLang(root.lang==='fr'?'en':'fr');
+
+const compose=()=>{const l=root.lang,fr=l==='fr';
+ const needs=[...document.querySelectorAll('fieldset input:checked')].map(c=>c.parentNode.querySelector(`[lang=${l}]`).textContent).join(', ');
+ return[fr?'Bonjour Mohamed,':'Hello Mohamed,',needs&&(fr?'Besoin : ':'Need: ')+needs+'.',$('b-msg').value.trim(),$('b-who').value.trim()].filter(Boolean).join('\n\n')};
+const told=(fr,en)=>{$('b-out').style.whiteSpace='pre-wrap';$('b-out').innerHTML=t(fr,en)};
+$('brief').onsubmit=e=>{e.preventDefault();const a=document.createElement('a');
+ a.href=`mailto:${CONTACT.Email}?subject=${encodeURIComponent(root.lang==='fr'?'Projet data / IA':'Data / AI project')}&body=${encodeURIComponent(compose())}`;a.click();
+ told('Si rien ne s’ouvre, copiez le message et envoyez-le à '+CONTACT.Email+'.','If nothing opens, copy the message and send it to '+CONTACT.Email+'.')};
+$('b-copy').onclick=async()=>{const m=compose();
+ try{await navigator.clipboard.writeText(m);told('Message copié. Collez-le dans un email à '+CONTACT.Email+'.','Message copied. Paste it into an email to '+CONTACT.Email+'.')}
+ catch{$('b-out').textContent=m}};
+
+const flow=$('flow'),lit=()=>{const r=flow.getBoundingClientRect(),h=innerHeight,p=Math.max(0,Math.min(1,(h*.85-r.top)/(h*.35+r.height*.5)));flow.style.setProperty('--p',p);[...flow.children].forEach((x,i)=>x.classList.toggle('on',p>i/4))};
+addEventListener('scroll',lit,{passive:true});addEventListener('resize',lit);lit();
+
+// Field: crop rows in perspective, light travelling from the horizon to the viewer
+const cv=$('cv'),c=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');
+let W=0,H=0,base,seen=true,raf=0;const N=30;
+const X=(k,z)=>W*.58+k*(W/30+z*W/5.2), Y=z=>z*H;
+const mix=(a,b,z)=>`rgb(${a.map((v,i)=>v+(b[i]-v)*z|0)})`;
+const build=()=>{const r=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;c.setTransform(r,0,0,r,0,0);
+ const lit2=b=>{b.save();b.translate(W*.58,0);b.scale(1,H*1.15/Math.min(W*.42,460));const R=Math.min(W*.42,460),q=b.createRadialGradient(0,0,0,0,0,R);q.addColorStop(0,'#ffc56acc');q.addColorStop(.45,'#e9a84a66');q.addColorStop(1,'#e9a84a00');b.fillStyle=q;b.fillRect(-R,0,2*R,R);b.restore()};
+ base=document.createElement('canvas');base.width=cv.width;base.height=cv.height;const b=base.getContext('2d');b.setTransform(r,0,0,r,0,0);
+ const g=b.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3f6a3e');g.addColorStop(.25,'#1f4a30');g.addColorStop(1,'#0c2016');b.fillStyle=g;b.fillRect(0,0,W,H);lit2(b);
+ for(let k=-N;k<=N;k++){b.fillStyle='#07140d66';b.beginPath();b.moveTo(X(k+.28,0),0);b.lineTo(X(k+.72,0),0);b.lineTo(X(k+.72,1),H);b.lineTo(X(k+.28,1),H);b.fill();
+  let s=k*k+7;for(let z=.01;z<1;z+=.008+z*.03){s=(s*16807+11)%2147483647;const x=X(k+((s%100)/100-.5)*.16,z),y=Y(z),h=3+z*30;if(x<-40||x>W+40)continue;
+   b.strokeStyle=mix([120,160,90],[52,112,70],z);b.lineWidth=.7+z*2.6;b.beginPath();for(const q of[-.5,0,.5]){b.moveTo(x,y);b.quadraticCurveTo(x+q*h*.3,y-h*.6,x+q*h,y-h*(1-Math.abs(q)*.5))}b.stroke()}}
+};
+const pulses=Array.from({length:46},(_,i)=>({k:(i*7)%N-N/2+1,o:(i*.618)%1,v:.07+(i%5)*.014}));
+const draw=T=>{c.clearRect(0,0,W,H);c.drawImage(base,0,0,W,H);c.lineCap='round';
+ for(const p of pulses){const u=(p.o+T*p.v)%1,z=u*u,z0=Math.max(0,u-.09)**2,x=X(p.k+.5,z),x0=X(p.k+.5,z0),col=mix([143,208,165],[250,214,120],Math.min(1,u*1.1));
+  const g=c.createLinearGradient(x0,Y(z0),x,Y(z)+.1);g.addColorStop(0,'transparent');g.addColorStop(1,col);c.strokeStyle=g;c.lineWidth=1.2+z*7;c.beginPath();c.moveTo(x0,Y(z0));c.lineTo(x,Y(z));c.stroke();
+  c.fillStyle='#fff6d8';c.beginPath();c.arc(x,Y(z),1+z*4,0,7);c.fill()}};
+const loop=T=>{draw(T/1000);raf=seen&&!still.matches?requestAnimationFrame(loop):0};
+const go=()=>{cancelAnimationFrame(raf);if(W)loop(performance.now())};
+const ro=new ResizeObserver(()=>{build();go()});ro.observe(cv);
+const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)go()});io.observe(cv);
+}
+</script>
+</body>
+</html>
