@@ -6,199 +6,161 @@
 <meta name="description" content="Mohamed Oubaich, ingénieur Data et IA basé au Maroc : données, tableaux de bord, prévisions, IA et applications sur mesure. English version included.">
 <link rel="canonical" href="https://oubaichmed.github.io/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Libre+Franklin:wght@400..800&display=swap">
 <style>
-:root{color-scheme:light;--ground:#e6dffa;--panel:#fff;--ink:#1c1433;--soft:#574f70;--line:#e3dcf5;--edge:#c6b9ec;--plum:#2a1650;--lime:#c9f24d;--lilac:#b9a5f5;--vio:#5b2fd0;--tint:#f2edfd}
+:root{color-scheme:light;--ink:#15211c;--soft:#4a5750;--line:#d3d8d0;--green:#153a2e;--pink:#f4bf4f;--tint:#fdf3da}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
-h1,h2,h3{line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
-h2{font-size:21px;font-weight:750}h3{font-size:18px;font-weight:750}
-a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
-.p{background:var(--panel);border-radius:18px;padding:24px}
-.soft{color:var(--soft)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 18px;border-radius:12px;border:2px solid var(--plum);background:var(--plum);color:#fff;font-weight:700;text-decoration:none}
-.btn.alt{background:none;color:var(--ink)}.btn:hover{filter:brightness(1.15)}.btn.alt:hover{background:#ffffff80;filter:none}
-:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
-[data-lang=fr] [lang=en],[data-lang=en] [lang=fr],[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.62 "Libre Franklin","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,ol{margin:0;padding:0}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;letter-spacing:-.018em;line-height:1.03;text-wrap:balance}
+h2{font-size:clamp(38px,5.2vw,68px)}
+a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;cursor:pointer}
+.in{width:min(1240px,100% - 48px);margin-inline:auto}
+.pg{padding-block:clamp(64px,8vw,120px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:1.5px solid var(--green);background:var(--green);color:#fff;font-weight:650;text-decoration:none}
+.btn.alt{background:none;color:var(--ink)}.btn:hover{filter:brightness(1.25)}.btn.alt:hover{background:var(--tint);filter:none}
+:focus-visible{outline:3px solid #b4530f;outline-offset:3px}
+[data-lang=fr] [lang=en],[data-lang=en] [lang=fr]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.app{display:grid;grid-template-columns:228px minmax(0,1fr);max-width:1440px;margin:auto}
-aside.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:26px 14px 22px 22px}
-.who{display:flex;align-items:center;gap:12px;font-weight:800;line-height:1.15;padding-bottom:26px}
-.face{flex:none;width:50px;height:50px;border-radius:14px;overflow:hidden;background:var(--lime)}
-.face img{display:block;width:74px;margin:3px 0 0 -12px}
-nav{display:grid;gap:4px}
-nav a{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 14px;border-radius:12px;font-weight:600;text-decoration:none}
-nav a:hover{background:#ffffff80}nav a[aria-current]{background:var(--plum);color:#fff}
-nav svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.foot{margin-top:auto;display:grid;gap:14px;font-size:15px}
-.free{display:flex;gap:9px;align-items:baseline;font-weight:600}.free::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#4b9b12}
-#lang{justify-self:start;min-height:44px;padding:6px 16px;border:2px solid var(--edge);border-radius:12px;background:none;font-weight:700}
-main{padding:22px 22px 40px 8px;min-height:100vh}
-.view{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.top{grid-column:1/-1;padding:8px 4px 6px}.top h1{font-size:32px;font-weight:800}.top p{margin-top:6px;color:var(--soft);max-width:70ch}
-@media(max-width:900px){
-.app{display:block}aside.side{position:static;height:auto;display:block;padding:14px 16px 0}
-.who{padding:0}.foot{position:absolute;top:18px;right:16px}.free{display:none}
-nav{position:fixed;z-index:9;left:0;right:0;bottom:0;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -6px 24px #2a165026}
-nav a{flex-direction:column;gap:3px;justify-content:center;min-height:54px;padding:5px 2px;font-size:13px;letter-spacing:-.01em}
-main{padding:14px 12px 96px}.view{gap:12px}.p{padding:18px}.top h1{font-size:27px}}
+.mast{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--ink)}
+.mast .in{display:flex;align-items:center;gap:8px 28px;min-height:62px}
+.mast b{margin-right:auto;font:600 24px/1 Newsreader,Georgia,serif;letter-spacing:-.02em;white-space:nowrap}.mast b a,.mast nav a{text-decoration:none}
+.mast nav{display:flex;gap:26px;font-size:15px;font-weight:550}.mast nav a{padding:12px 0}.mast nav a:hover{text-decoration:underline}
+#lang{min-height:44px;padding:0 4px;border:0;background:none;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.mast .m{display:none}.mast nav #lang{margin-left:2px}
+@media(max-width:820px){.mast .in{min-height:58px;gap:8px}.mast b{font-size:22px}
+.mast .m{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1.5px solid var(--green);background:none;font-size:15px;font-weight:650;text-decoration:none}.mast a.m{background:var(--green);color:#fff}
+.mast nav{display:none;position:fixed;inset:59px 0 0;flex-direction:column;gap:0;padding:14px 24px 30px;overflow-y:auto;background:var(--pink)}
+.mast nav.open{display:flex}.mast nav a{padding:15px 0;border-bottom:1px solid var(--ink);font:500 34px/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em}
+.mast nav #lang{align-self:flex-start;margin:22px 0 0;min-height:48px;font-size:17px}}
 </style>
-<div class="app">
-<aside class="side">
-  <div class="who"><span class="face"><img src="me.webp" alt=""></span>Mohamed<br>Oubaich</div>
-  <nav id="nav" aria-label="Menu">
-    <a href="#overview"><svg viewBox="0 0 24 24"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></svg><span lang="fr">Accueil</span><span lang="en">Overview</span></a>
-    <a href="#projects"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3zM3 7V4h6l2 3"/></svg><span lang="fr">Projets</span><span lang="en">Projects</span></a>
-    <a href="#skills"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg><span lang="fr">Expertise</span><span lang="en">Skills</span></a>
-    <a href="#background"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.5-7 8-7s8 2 8 7"/></svg><span lang="fr">Parcours</span><span lang="en">Profile</span></a>
-    <a href="#contact"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span lang="fr">Contact</span><span lang="en">Contact</span></a>
-  </nav>
-  <div class="foot"><p class="free"><span lang="fr">Disponible en freelance</span><span lang="en">Available for freelance</span></p><button id="lang" type="button">English</button></div>
-</aside>
-<main>
+<header class="mast"><div class="in"><b><a href="#top">Mohamed Oubaich</a></b><nav id="nav"><a href="#work"><span lang="fr">Projets</span><span lang="en">Projects</span></a><a href="#questions">Questions</a><a href="#index"><span lang="fr">Compétences</span><span lang="en">Skills</span></a><a href="#path"><span lang="fr">Parcours</span><span lang="en">Background</span></a><a href="#contact">Contact</a><button id="lang" type="button">English</button></nav><a class="m" href="#contact">Contact</a><button class="m" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
 
+<main id="top">
 <style>
-.hi{grid-column:span 7;position:relative;overflow:hidden;background:var(--lilac);display:flex;flex-direction:column;justify-content:center;min-height:326px;padding-right:252px}
-.hi h1{font-size:clamp(29px,2.7vw,37px);font-weight:850}
-.hi p{margin:14px 0 20px;max-width:44ch}
-.hi div{display:flex;flex-wrap:wrap;gap:10px}
-.hi::after{content:"";position:absolute;z-index:0;right:16px;bottom:-60px;width:236px;height:236px;border-radius:50%;background:var(--lime)}
-.hi img{position:absolute;z-index:1;right:2px;top:20px;width:268px;height:auto}
-.ask{grid-column:span 5;display:flex;flex-direction:column}
-.ask ul{list-style:none;margin-top:12px}
-.ask li{border-top:1px solid var(--line)}
-.ask li>button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:10px 0;border:0;background:none;text-align:left;font-weight:600}
-.ask li>button::after{content:"+";font-size:22px;line-height:1;color:var(--vio)}.ask li>button[aria-expanded=true]::after{content:"–"}
-.ask li>button:hover{color:var(--vio)}
-.ask li div{padding:0 0 14px}.ask li p{color:var(--soft)}
-.ask li a{display:inline-block;margin:10px 18px 0 0;font-weight:700;color:var(--vio);text-underline-offset:4px}
-@media(max-width:1100px){.hi,.ask{grid-column:1/-1}}
-@media(max-width:560px){.hi{padding:22px 18px 0;min-height:0}.hi img{position:relative;order:3;align-self:center;top:auto;right:auto;width:230px;height:232px;object-fit:cover;object-position:top;margin-top:20px}.hi::after{right:calc(50% - 118px);bottom:-70px}.hi .btn{flex:1 1 auto}}
+.cover{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);min-height:calc(100vh - 63px)}
+.cover .l{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(28px,4vw,56px) clamp(24px,4vw,64px) 32px max(24px,calc((100vw - 1240px)/2))}
+.cover h1{font-size:clamp(52px,7.7vw,116px);line-height:.93;letter-spacing:-.035em}
+.cover .deck{margin-top:26px;max-width:40ch;font-size:19px;line-height:1.5}
+.cover .r{position:relative;overflow:hidden;background:var(--pink);min-height:560px}
+.cover .r img{position:absolute;left:50%;top:5%;height:128%;width:auto;transform:translateX(-50%)}
+.toc{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;border-top:1px solid var(--ink)}
+.toc a{display:block;padding:11px 0;border-bottom:1px solid var(--line);font-weight:600;line-height:1.35;text-decoration:none}.toc a:hover{text-decoration:underline}
+@media(max-width:820px){.cover{grid-template-columns:minmax(0,1fr)}.cover .l{display:contents}.cover .l>div{order:1;padding:30px 24px 28px}.cover .r{order:2;min-height:0;height:112vw;max-height:620px}.cover .toc{order:3;margin:0 24px;border:0}.cover .deck{font-size:18px}}
+@media(max-width:520px){.toc{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="view" id="v-overview">
-  <div class="p hi"><h1><span lang="fr">J’aide les entreprises à décider avec leurs données</span><span lang="en">I help companies make decisions with their data</span></h1>
-    <p><span lang="fr">Mohamed Oubaich, ingénieur Data et IA. Je transforme vos données en rapports fiables et en prédictions, directement dans vos logiciels.</span><span lang="en">Mohamed Oubaich, data and AI engineer. I turn your data into reliable reports and predictions, right inside your software.</span></p>
-    <div><a class="btn" href="#contact"><span lang="fr">Décrire mon projet</span><span lang="en">Describe my project</span></a><a class="btn alt" href="#projects"><span lang="fr">Voir les projets</span><span lang="en">See the projects</span></a></div>
-    <img src="me.webp" width="430" height="1300" alt="Mohamed Oubaich"></div>
-  <div class="p ask"><h2><span lang="fr">Que cherchez-vous à résoudre ?</span><span lang="en">What are you trying to solve?</span></h2><ul id="ask"></ul></div>
-
-<style>
-.demo{grid-column:span 9;background:var(--plum);color:#fff}
-.demo header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 20px}
-.demo header p{color:#d5c9f3;margin-top:4px}
-.demo header div:last-child{display:flex;flex-wrap:wrap;gap:8px;align-items:start}
-.demo button{min-height:44px;padding:6px 14px;border:1px solid #8a74c4;border-radius:10px;background:none;color:#fff;font-weight:600;font-size:15px}.demo button:hover{background:#ffffff1f}
-.read{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 40px;margin:18px 0 6px}
-.read b{display:block;font-size:27px;font-weight:800;line-height:1.15;color:var(--lime)}.read span.k{font-size:15px;color:#d5c9f3}
-#plot{display:block;width:100%;height:290px;touch-action:pan-y;font-size:14px}
-#plot .pt{cursor:ns-resize;touch-action:none}#plot .pt:focus{outline:none}#plot .pt:focus .c,#plot .pt:hover .c{stroke:#fff;stroke-width:4}
-.demo small{display:block;font-size:14px;color:#d5c9f3;margin-top:6px}
-.nums{grid-column:span 3;display:grid;gap:16px}
-.nums div{display:flex;flex-direction:column;justify-content:center;padding:18px 22px}
-.nums b{font-size:34px;font-weight:850;line-height:1.1;letter-spacing:-.02em}.nums div:first-child{background:var(--lime)}
-@media(max-width:1100px){.demo,.nums{grid-column:1/-1}.nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:560px){.nums{gap:8px}.nums div{padding:14px 12px;font-size:14px;line-height:1.3;justify-content:start}.nums b{font-size:23px;margin-bottom:4px}.read{gap:8px 20px;grid-template-columns:repeat(2,auto)}.read b{font-size:22px}#plot{height:250px;font-size:13px}}
-</style>
-  <div class="p demo"><header><div><h2><span lang="fr">Essayez : déplacez un point, la prévision se recalcule</span><span lang="en">Try it: drag a point and the forecast recalculates</span></h2><p><span lang="fr">Ventes mensuelles d’une entreprise fictive, en milliers d’euros</span><span lang="en">Monthly sales of a fictional company, in thousands of euros</span></p></div><div><button type="button" id="shock"><span lang="fr">Simuler un incident</span><span lang="en">Simulate an incident</span></button><button type="button" id="reset"><span lang="fr">Réinitialiser</span><span lang="en">Reset</span></button></div></header>
-    <div class="read" aria-live="polite"><div><span class="k"><span lang="fr">6 prochains mois</span><span lang="en">Next 6 months</span></span><b id="r1"></b></div><div><span class="k"><span lang="fr">Par rapport à l’an dernier</span><span lang="en">Compared with last year</span></span><b id="r2"></b></div><div><span class="k"><span lang="fr">Valeurs anormales</span><span lang="en">Unusual values</span></span><b id="r3"></b></div></div>
-    <svg id="plot" role="group" aria-label="Forecast"></svg>
-    <small><span lang="fr">Calcul réel, fait dans votre navigateur : tendance et saisonnalité par moindres carrés, avec un intervalle à 90 %.</span><span lang="en">Real calculation, done in your browser: trend and seasonality by least squares, with a 90% interval.</span></small></div>
-  <div class="nums"><div class="p"><b>50+</b><span><span lang="fr">entreprises servies par la plateforme</span><span lang="en">companies served by the platform</span></span></div><div class="p"><b><span lang="fr">10 000+</span><span lang="en">10,000+</span></b><span><span lang="fr">utilisateurs simultanés à supporter</span><span lang="en">concurrent users to support</span></span></div><div class="p"><b><span lang="fr">99,9 %</span><span lang="en">99.9%</span></b><span><span lang="fr">de disponibilité exigée</span><span lang="en">uptime required</span></span></div></div>
-
-<style>
-.board{grid-column:1/-1}
-.board table{width:100%;border-collapse:collapse;margin-top:14px}
-.board th{font-weight:600;font-size:14px;color:var(--soft);text-align:left;vertical-align:bottom;padding:0 6px 10px;line-height:1.25}
-.board td{border-top:1px solid var(--line);padding:7px 6px}
-.board td:first-child,.board th:first-child{padding-left:0;width:31%}
-.board td:nth-child(2){width:21%;color:var(--soft);font-size:15px}
-.board a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px;text-decoration-color:var(--edge)}.board a:hover{color:var(--vio)}
-.cell{display:grid;place-items:center;height:36px;border-radius:8px;font-weight:700;font-size:15px}
-.dot::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:#4b9b12}.dot.wip::before{background:#e09a00}
-@media(max-width:820px){.board th:nth-child(n+3),.board td:nth-child(n+3){display:none}.board td:first-child,.board th:first-child{width:58%}}
-</style>
-  <div class="p board"><h2><span lang="fr">Ce que chaque projet mobilise</span><span lang="en">What each project draws on</span></h2><table id="board"></table></div>
+<section class="cover">
+  <div class="l"><div><h1><span lang="fr">Décider avec ses données</span><span lang="en">Deciding with data</span></h1><p class="deck"><span lang="fr">Mohamed Oubaich, ingénieur Data et IA, transforme les données des entreprises en rapports fiables et en prédictions, directement dans leurs logiciels.</span><span lang="en">Mohamed Oubaich, data and AI engineer, turns company data into reliable reports and predictions, right inside the software they use.</span></p></div>
+  <ul class="toc" id="toc"></ul></div>
+  <div class="r"><img src="me.webp" alt="Mohamed Oubaich"></div>
 </section>
 
 <style>
-.list{grid-column:span 4;align-self:start;padding:10px;display:grid;gap:4px;align-content:start}
-.list button{padding:13px 14px;border:0;border-radius:12px;background:none;text-align:left}
-.list button b{display:block;font-weight:700;line-height:1.25}.list button span.dot{font-size:14px;color:var(--soft)}
-.list button:hover{background:var(--tint)}.list button[aria-pressed=true]{background:var(--plum);color:#fff}.list button[aria-pressed=true] .dot{color:#d5c9f3}
-.one{grid-column:span 8;padding:0;overflow:hidden}
-.one svg{display:block;width:100%;background:#ebe5fc;font:700 19px "Schibsted Grotesk",Arial,sans-serif}
-.one .b{padding:26px 28px 28px;display:grid;gap:20px}
-.one h2{font-size:27px}.one dt{font-weight:700;color:var(--vio)}.one dd{color:var(--soft);max-width:68ch}.one dd.q{color:var(--ink);font-size:19px;font-weight:600;line-height:1.35}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tags a,.tags span{padding:6px 11px;border-radius:9px;background:var(--tint);font-weight:600;font-size:15px;text-decoration:none}
-.steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-weight:600;font-size:15px}.steps span.n{padding:6px 11px;border-radius:9px;border:1.5px solid var(--edge)}.steps span.n:last-child{background:var(--lime);border-color:var(--lime)}.steps i{width:12px;height:2px;background:var(--edge)}
+.edit{background:var(--green);color:#fff}
+.edit .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px 88px;align-items:center}
+.edit .big{font:400 clamp(27px,3.1vw,42px)/1.24 Newsreader,Georgia,serif;letter-spacing:-.012em;text-wrap:pretty}
+.edit ul{list-style:none}.edit li{display:grid;grid-template-columns:158px minmax(0,1fr);gap:18px;align-items:center;padding:20px 0;border-top:1px solid #ffffff4d}.edit li:last-child{border-bottom:1px solid #ffffff4d}
+.edit b{font:500 44px/1 Newsreader,Georgia,serif;letter-spacing:-.03em;color:var(--pink);white-space:nowrap}.edit li>span{line-height:1.4}
+@media(max-width:820px){.edit .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="edit pg"><div class="in">
+  <p class="big"><span lang="fr">Je pars de votre métier, pas de la technologie. Je propose une solution simple à maintenir, je livre par étapes courtes et je vous accompagne jusqu’à la mise en service. Pour toute entreprise qui s’appuie sur ses données, quel que soit son secteur.</span><span lang="en">I start from your business, not from the technology. I propose a solution that is easy to maintain, deliver in short steps and stay with you through go-live. For any business that relies on its data, whatever the sector.</span></p>
+  <ul><li><b>&lt; 2 s</b><span><span lang="fr">pour un calcul de stock qui prenait 2 à 15 minutes</span><span lang="en">for a stock calculation that took 2 to 15 minutes</span></span></li><li><b>50+</b><span><span lang="fr">entreprises servies par la plateforme sur laquelle je travaille</span><span lang="en">companies served by the platform I work on</span></span></li><li><b><span lang="fr">10 000+</span><span lang="en">10,000+</span></b><span><span lang="fr">utilisateurs simultanés à supporter</span><span lang="en">concurrent users to support</span></span></li><li><b><span lang="fr">99,9 %</span><span lang="en">99.9%</span></b><span><span lang="fr">de disponibilité exigée</span><span lang="en">uptime required</span></span></li></ul>
+</div></section>
+
+<style>
+.try{background:var(--tint)}
+.try .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 40px}.try .hd p{margin-top:14px;max-width:34em;font-size:19px}
+.try .do{display:flex;flex-wrap:wrap;gap:10px}.try .btn.alt:hover{background:#fff}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin:36px 0 22px}
+.read div{border-top:1px solid var(--ink);padding-top:12px}.read span.k>span{display:block;line-height:1.35;margin-bottom:4px}.read b{display:block;font:500 44px/1.1 Newsreader,Georgia,serif;letter-spacing:-.03em;color:var(--green)}
+#plot{display:block;width:100%;height:380px;touch-action:pan-y;font-size:15px;font-weight:550;user-select:none;-webkit-user-select:none}
+#plot .pt,#plot .pt *{cursor:ns-resize;touch-action:none}#plot .pt:focus{outline:none}#plot .pt:focus .c,#plot .pt:hover .c{fill:#f4bf4f;stroke-width:3.5}
+.try small{display:block;margin-top:14px;font-size:15px;line-height:1.5;color:var(--soft)}
+</style>
+<section class="try pg" id="try"><div class="in">
+  <div class="hd"><div><h2><span lang="fr">Essayez une prévision</span><span lang="en">Try a forecast</span></h2><p><span lang="fr">Déplacez un point vers le haut ou vers le bas : la prévision se recalcule aussitôt.</span><span lang="en">Drag a point up or down and the forecast recalculates at once.</span></p></div><div class="do"><button class="btn" type="button" id="shock"><span lang="fr">Simuler un incident</span><span lang="en">Simulate an incident</span></button><button class="btn alt" type="button" id="reset"><span lang="fr">Réinitialiser</span><span lang="en">Reset</span></button></div></div>
+  <div class="read" aria-live="polite"><div><span class="k"><span lang="fr">6 prochains mois</span><span lang="en">Next 6 months</span></span><b id="r1"></b></div><div><span class="k"><span lang="fr">Sur un an</span><span lang="en">Year on year</span></span><b id="r2"></b></div><div><span class="k"><span lang="fr">Valeur anormale</span><span lang="en">Unusual value</span></span><b id="r3"></b></div></div>
+  <svg id="plot" role="group" aria-label="Forecast"></svg>
+  <small><span lang="fr">Ventes mensuelles d’une entreprise fictive, en milliers d’euros. Le calcul est réel et se fait dans votre navigateur : tendance et saisonnalité, avec un intervalle à 90 %.</span><span lang="en">Monthly sales of a fictional company, in thousands of euros. The calculation is real and runs in your browser: trend and seasonality, with a 90% interval.</span></small>
+</div></section>
+
+<style>
+.flip{display:none}
+.art{border-bottom:1px solid var(--ink)}
+.art .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px 32px}
+.art h2{grid-column:1/11}
+.art .stand{grid-column:1/9;font:400 italic clamp(23px,2.3vw,31px)/1.3 Newsreader,Georgia,serif;color:var(--soft);margin-top:-14px}
+.art .pic{grid-column:1/9;background:var(--tint)}.art svg{display:block;width:100%;font:650 18px "Libre Franklin",Arial,sans-serif}
+.art .txt{grid-column:9/13;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.art .txt>p{font-size:18px}.art .txt>p::first-letter{float:left;font:500 104px/.7 Newsreader,Georgia,serif;padding:10px 10px 0 0;color:var(--green)}
+.art dl{display:grid;gap:0;font-size:15.5px;line-height:1.45}.art dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line)}.art dt{font-weight:700}
+.art:nth-of-type(even) .pic{grid-column:5/13;order:2}.art:nth-of-type(even) .txt{grid-column:1/5;order:1}
 .mv{animation:mv 2.6s ease-in-out infinite}@keyframes mv{0%{transform:none;opacity:0}20%,75%{opacity:1}100%{transform:translateX(92px);opacity:0}}
 .scan{animation:sc 3s ease-in-out infinite alternate}@keyframes sc{to{transform:translateY(126px)}}
-@media(max-width:900px){.list,.one{grid-column:1/-1}.list{display:flex;overflow-x:auto;scrollbar-width:none;background:none;padding:0 12px;margin-inline:-12px}.list button{flex:none;width:218px;background:#fff}.one .b{padding:20px 18px}.one h2{font-size:23px}.one svg{font-size:23px}#p-crop svg{font-size:20px}#p-net svg text[font-size="16"]{font-size:18px}}
+.note{font-size:15px;color:var(--soft);padding-block:20px}
+@media(max-width:960px){.art .in{gap:26px}.art .in>*{grid-column:1/-1!important;order:0!important}.art .stand{margin-top:-8px}.art svg{font-size:21px}.art .pic{margin-inline:-24px}#p-net text[font-size="16"]{font-size:18px}#p-crop svg{font-size:19px}}
 </style>
-<section class="view" id="v-projects" hidden>
-  <div class="top"><h1><span lang="fr">Projets</span><span lang="en">Projects</span></h1><p><span lang="fr">Six projets, chacun avec son problème de départ et l’approche retenue. Illustrations de principe, sans données réelles.</span><span lang="en">Six projects, each with its starting problem and the approach I took. Schematic pictures, no real data.</span></p></div>
-  <div class="p list" id="list"></div><article class="p one" id="one"></article>
-</section>
+<div id="work"><div class="flip in"><h2><span lang="fr">Projets</span><span lang="en">Projects</span></h2><p id="pos" aria-live="polite"></p><button type="button" id="prev" aria-label="Projet précédent">←</button><button type="button" id="next" aria-label="Projet suivant">→</button></div><div id="pages" tabindex="-1"></div></div>
+<p class="in note"><span lang="fr">Illustrations de principe, sauf les durées du calcul de stock, qui sont réelles.</span><span lang="en">Schematic illustrations, except the stock calculation times, which are real.</span></p>
 
 <style>
-.find{grid-column:1/-1;font-weight:700}.find input{display:block;width:min(420px,100%);min-height:48px;margin-top:6px;padding:10px 16px;border:2px solid var(--edge);border-radius:12px;background:#fff;font:16px "Schibsted Grotesk",Arial,sans-serif;color:var(--ink)}
-.dom{grid-column:span 4}.dom div{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.dom button{min-height:40px;padding:6px 12px;border-radius:10px;border:1.5px solid transparent;font-size:15px;font-weight:650;background:var(--tint);transition:opacity .2s}
-.dom button.x{background:none;border-color:var(--line);font-weight:500;color:var(--soft)}
-.dom button:hover{border-color:var(--vio)}.dom .rel{background:var(--lime);color:var(--ink);border-color:var(--lime)}.dom button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}.dom .off{opacity:.25}
-.info{grid-column:1/-1;position:sticky;bottom:14px;z-index:2;display:grid;grid-template-columns:210px minmax(0,1fr) auto;gap:4px 28px;align-items:center;padding:16px 22px;box-shadow:0 10px 34px #2a165033}
-.info div{display:flex;flex-wrap:wrap;gap:6px 16px;max-width:360px;justify-content:flex-end}.info a{font-weight:700;color:var(--vio);text-underline-offset:4px}
-@media(max-width:1100px){.dom{grid-column:span 6}}
-@media(max-width:680px){.dom{grid-column:1/-1}.dom button{min-height:44px}.info{bottom:78px;display:block;padding:12px 16px}.info p{font-size:15px;line-height:1.4}.info div{justify-content:start;margin-top:4px}}
+.qa{background:var(--tint)}
+.qa .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px 80px;align-items:start}
+.qa .side{position:sticky;top:110px}.qa .side p{margin-top:18px;max-width:34ch}
+.qa details{padding:26px 0;border-top:1px solid var(--ink)}
+.qa h3{font-size:29px;line-height:1.12}summary{list-style:none}summary::-webkit-details-marker{display:none}.qa details p{margin-top:12px;max-width:62ch}
+.qa details a{display:inline-block;margin:12px 22px 0 0;font-weight:650}
+@media(max-width:820px){.qa .in{grid-template-columns:minmax(0,1fr)}.qa .side{position:static}.qa h3{font-size:25px}}
 </style>
-<section class="view" id="v-skills" hidden>
-  <div class="top"><h1><span lang="fr">Expertise</span><span lang="en">Skills</span></h1><p><span lang="fr">Choisissez une technologie : celles des mêmes projets s’allument en vert.</span><span lang="en">Pick a technology: others from the same projects light up in green.</span></p></div>
-  <label class="find" for="b-find"><span lang="fr">Chercher une technologie</span><span lang="en">Find a technology</span><input type="search" id="b-find" autocomplete="off"></label>
-  <p class="top" id="none" hidden><span lang="fr">Rien sous ce nom ici. Posez-moi la question dans le formulaire de contact.</span><span lang="en">Nothing under that name here. Ask me in the contact form.</span></p>
-  <div id="doms" style="display:contents"></div>
-  <div class="p info" id="info" aria-live="polite"></div>
-</section>
+<section class="qa pg" id="questions"><div class="in"><div class="side"><h2><span lang="fr">Par où commencer ?</span><span lang="en">Where to start?</span></h2><p><span lang="fr">Cinq situations où je peux vous aider, et ma façon de les aborder.</span><span lang="en">Five situations where I can help, and how I approach them.</span></p></div><div id="qa"></div></div></section>
 
 <style>
-.full{grid-column:span 4;position:relative;overflow:hidden;background:var(--lime);display:grid;place-items:end center;padding:24px 20px 0}
-.full img{display:block;height:600px;width:auto;margin-bottom:14px}
-.life{grid-column:span 8;display:grid;gap:16px}
-.life .p{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 24px;align-content:center}.life b{color:var(--vio);font-size:18px}.life p{color:var(--soft);margin-top:6px;max-width:62ch}
-.life h2{line-height:1.25}
-@media(max-width:900px){.full,.life{grid-column:1/-1}.full{order:9}.full img{height:480px}.life .p{grid-template-columns:minmax(0,1fr)}}
+.idx{columns:3;column-gap:48px;margin-top:52px}
+.idx details{break-inside:avoid;margin-bottom:40px;border-top:1px solid var(--ink);padding-top:14px}
+.idx h3{font-size:25px;margin-bottom:12px}
+.idx p{font-size:18px;line-height:1.5;font-weight:650}.idx p+p{margin-top:8px;font-size:16px;font-weight:400;color:var(--soft)}
+@media(max-width:960px){.idx{columns:2}}@media(max-width:620px){.idx{columns:1;margin-top:36px}}
 </style>
-<section class="view" id="v-background" hidden>
-  <div class="top"><h1><span lang="fr">Parcours</span><span lang="en">Profile</span></h1><p><span lang="fr">Du développement .NET aux données et à l’IA.</span><span lang="en">From .NET development to data and AI.</span></p></div>
-  <div class="p full"><img src="me.webp" alt="Mohamed Oubaich"></div>
-  <div class="life">
-    <div class="p"><b><span lang="fr">Depuis 2019</span><span lang="en">Since 2019</span></b><div><h2><span lang="fr">Éditeur de logiciels ERP, Maroc</span><span lang="en">ERP software publisher, Morocco</span></h2><p><span lang="fr">Développeur .NET, puis développeur senior et spécialiste IA. Je dirige 15 développeurs, dont 10 seniors, sur une plateforme ERP en Blazor et ASP.NET Core.</span><span lang="en">.NET developer, then senior developer and AI specialist. I lead 15 developers, 10 of them senior, on an ERP platform built with Blazor and ASP.NET Core.</span></p></div></div>
-    <div class="p"><b><span lang="fr">Études</span><span lang="en">Studies</span></b><div><h2>École Polytechnique d’Agadir</h2><p><span lang="fr">Cursus d’ingénieur, option Big Data et IA, en parallèle de mon poste.</span><span lang="en">Engineering degree course, Big Data and AI track, alongside my job.</span></p></div></div>
-    <div class="p"><b>2017</b><div><h2><span lang="fr">Deux hackathons nationaux remportés</span><span lang="en">Two national hackathons won</span></h2><p><span lang="fr">Double vainqueur au Maroc la même année.</span><span lang="en">Two wins in Morocco in the same year.</span></p></div></div>
-    <div class="p"><b><span lang="fr">Langues</span><span lang="en">Languages</span></b><div><h2><span lang="fr">Arabe, français, anglais</span><span lang="en">Arabic, French, English</span></h2><p><span lang="fr">Basé au Maroc, je travaille aux heures de bureau européennes.</span><span lang="en">Based in Morocco, I work during European office hours.</span></p></div></div>
-    <div class="p"><b><span lang="fr">Méthode</span><span lang="en">Method</span></b><div><h2><span lang="fr">Comprendre, concevoir, réaliser, accompagner</span><span lang="en">Understand, design, build, support</span></h2><p><span lang="fr">Je pars de votre métier, je propose une solution simple à maintenir, je livre par étapes courtes et je vous accompagne à la mise en service.</span><span lang="en">I start from your business, propose a solution that is easy to maintain, deliver in short steps and support you through go-live.</span></p></div></div>
-  </div>
-</section>
+<section class="pg" id="index"><div class="in"><h2><span lang="fr">Index des compétences</span><span lang="en">Index of skills</span></h2><div class="idx" id="idx"></div></div></section>
 
 <style>
-.reach{grid-column:span 4;align-self:start;background:var(--plum);color:#fff}.reach a{display:block;padding:16px 0;border-top:1px solid #ffffff33;text-decoration:none;font-weight:700;overflow-wrap:anywhere}.reach a:first-of-type{margin-top:16px}.reach a:hover{color:var(--lime)}.reach small{display:block;font-size:14px;font-weight:500;color:#d5c9f3}
-form{grid-column:span 8;display:grid;gap:18px}form>label,legend{font-weight:700;padding:0}
-fieldset{border:0;margin:0;padding:0}fieldset div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px;margin-top:10px}
-fieldset label{display:flex;align-items:center;gap:10px;min-height:62px;padding:10px 14px;border:1.5px solid var(--edge);border-radius:12px;line-height:1.3;cursor:pointer}fieldset b,fieldset small{display:block}fieldset small{margin-top:2px;font-size:14px;color:var(--soft)}fieldset label:hover{border-color:var(--vio)}fieldset :checked+span small{color:var(--ink)}fieldset label:has(:checked){background:var(--lime);border-color:var(--lime)}
-fieldset input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--plum)}
-form input[type=text],textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid var(--edge);border-radius:12px;background:#fff;color:var(--ink);font:16px/1.5 "Schibsted Grotesk",Arial,sans-serif}
-.send{display:flex;flex-wrap:wrap;gap:10px}output{white-space:pre-wrap}
-@media(max-width:900px){.reach,form{grid-column:1/-1}form{order:-1}.view .top{order:-2}}
-@media(max-width:560px){.send .btn{flex:1 1 100%}}
+.path .in{border-top:1px solid var(--ink);padding-top:clamp(48px,6vw,88px)}
+.path{padding-bottom:clamp(64px,8vw,120px)}
+.path ol{list-style:none;margin-top:44px}.path li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.6fr);gap:8px 32px;padding:26px 0;border-top:1px solid var(--line)}
+.path li b{font:500 25px/1.15 Newsreader,Georgia,serif}.path li h3{font-size:25px;line-height:1.15}.path li p{color:var(--soft)}
+@media(max-width:820px){.path li{grid-template-columns:minmax(0,1fr)}.path li b{color:var(--soft)}}
 </style>
-<section class="view" id="v-contact" hidden>
-  <div class="top"><h1><span lang="fr">Parlons de votre projet</span><span lang="en">Let’s talk about your project</span></h1><p><span lang="fr">Disponible en freelance, ou en mission pouvant mener à une embauche.</span><span lang="en">Available for freelance work and contract-to-hire.</span></p></div>
-  <div class="p reach"><h2><span lang="fr">Me joindre directement</span><span lang="en">Reach me directly</span></h2><a href="mailto:mohamedoubaichdev@gmail.com"><small>Email</small>mohamedoubaichdev@gmail.com</a><a href="https://www.linkedin.com/in/mohamed-oubaich"><small>LinkedIn</small>linkedin.com/in/mohamed-oubaich</a><a href="https://github.com/oubaichmed"><small>GitHub</small>github.com/oubaichmed</a></div>
-  <form class="p" id="brief"><fieldset><legend><span lang="fr">De quoi avez-vous besoin ?</span><span lang="en">What do you need?</span></legend><div id="needs">
+<section class="path" id="path"><div class="in"><h2><span lang="fr">Parcours</span><span lang="en">Background</span></h2><ol>
+  <li><b><span lang="fr">Depuis 2019</span><span lang="en">Since 2019</span></b><h3><span lang="fr">Éditeur de logiciels ERP, Maroc</span><span lang="en">ERP software publisher, Morocco</span></h3><p><span lang="fr">Développeur .NET, puis développeur senior et spécialiste IA. Je dirige 15 développeurs, dont 10 seniors, sur une plateforme ERP en Blazor et ASP.NET Core.</span><span lang="en">.NET developer, then senior developer and AI specialist. I lead 15 developers, 10 of them senior, on an ERP platform built with Blazor and ASP.NET Core.</span></p></li>
+  <li><b><span lang="fr">Études</span><span lang="en">Studies</span></b><h3>École Polytechnique d’Agadir</h3><p><span lang="fr">Cursus d’ingénieur, option Big Data et IA, en parallèle de mon poste.</span><span lang="en">Engineering degree course, Big Data and AI track, alongside my job.</span></p></li>
+  <li><b>2017</b><h3><span lang="fr">Deux hackathons nationaux remportés</span><span lang="en">Two national hackathons won</span></h3><p><span lang="fr">Double vainqueur au Maroc la même année.</span><span lang="en">Two wins in Morocco in the same year.</span></p></li>
+  <li><b><span lang="fr">Langues</span><span lang="en">Languages</span></b><h3><span lang="fr">Arabe, français, anglais</span><span lang="en">Arabic, French, English</span></h3><p><span lang="fr">Basé au Maroc, je travaille aux heures de bureau européennes.</span><span lang="en">Based in Morocco, I work during European office hours.</span></p></li>
+</ol></div></section>
+</main>
+
+<style>
+footer{background:var(--pink)}
+footer .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:44px 80px;align-items:start}
+footer .lead{margin:20px 0 32px;font-size:19px;max-width:34ch}
+footer .reach a{display:block;padding:15px 0;border-top:1px solid var(--ink);font-weight:650;overflow-wrap:anywhere;text-decoration:none}footer .reach a:hover{text-decoration:underline}footer .reach small{display:block;font-size:14px;font-weight:500}
+form{background:#fff;padding:clamp(22px,3vw,40px);display:grid;gap:22px}form>label,legend{font-weight:700;padding:0}
+fieldset{border:0;margin:0;padding:0}#needs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));column-gap:28px;margin-top:8px}
+#needs label{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.3;cursor:pointer}#needs b,#needs small{display:block}#needs small{font-size:14px;color:var(--soft);margin-top:2px}#needs label:hover b{text-decoration:underline;text-underline-offset:3px}
+#needs input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--green)}
+form input[type=text],textarea{display:block;width:100%;margin-top:6px;padding:12px 0;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:17px/1.5 "Libre Franklin",Arial,sans-serif}
+.send{display:flex;flex-wrap:wrap;gap:12px}output{white-space:pre-wrap}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:64px;padding-top:18px;border-top:1px solid var(--ink)}
+@media(max-width:820px){footer .g{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){form{margin-inline:-12px}.send .btn{flex:1 1 100%}}
+</style>
+<footer id="contact"><div class="in pg"><div class="g">
+  <div><h2><span lang="fr">Parlons de votre projet</span><span lang="en">Let’s talk about your project</span></h2><p class="lead"><span lang="fr">Disponible en freelance, ou en mission pouvant mener à une embauche.</span><span lang="en">Available for freelance work and contract-to-hire.</span></p><div class="reach"><a href="mailto:mohamedoubaichdev@gmail.com"><small>Email</small>mohamedoubaichdev@gmail.com</a><a href="https://www.linkedin.com/in/mohamed-oubaich"><small>LinkedIn</small>linkedin.com/in/mohamed-oubaich</a><a href="https://github.com/oubaichmed"><small>GitHub</small>github.com/oubaichmed</a></div></div>
+  <form id="brief"><fieldset><legend><span lang="fr">De quoi avez-vous besoin ?</span><span lang="en">What do you need?</span></legend><div id="needs">
       <label><input type="checkbox" id="b-etl"><span><b><span lang="fr">Réunir mes données</span><span lang="en">Bring my data together</span></b><small><span lang="fr">Plusieurs sources, une seule base fiable</span><span lang="en">Several sources, one reliable base</span></small></span></label>
       <label><input type="checkbox" id="b-bi"><span><b><span lang="fr">Tableaux de bord et rapports</span><span lang="en">Dashboards and reports</span></b><small><span lang="fr">Des chiffres clairs, les mêmes pour tous</span><span lang="en">Clear numbers, the same for everyone</span></small></span></label>
       <label><input type="checkbox" id="b-pred"><span><b><span lang="fr">Prévoir et détecter</span><span lang="en">Forecast and detect</span></b><small><span lang="fr">Ventes, stocks, risques, anomalies</span><span lang="en">Sales, stock, risks, anomalies</span></small></span></label>
@@ -210,16 +172,53 @@ form input[type=text],textarea{display:block;width:100%;margin-top:6px;padding:1
       <label><input type="checkbox" id="b-sql"><span><b><span lang="fr">Accélérer un système lent</span><span lang="en">Speed up a slow system</span></b><small><span lang="fr">Base de données, calculs, rapports</span><span lang="en">Database, calculations, reports</span></small></span></label>
       <label><input type="checkbox" id="b-other"><span><b><span lang="fr">Je ne sais pas encore</span><span lang="en">I’m not sure yet</span></b><small><span lang="fr">On clarifie le besoin ensemble</span><span lang="en">We work out the need together</span></small></span></label></div></fieldset>
     <label for="b-who"><span lang="fr">Votre nom</span><span lang="en">Your name</span><input type="text" id="b-who" autocomplete="name"></label>
-    <label for="b-msg"><span lang="fr">Votre situation</span><span lang="en">Your situation</span><textarea id="b-msg" rows="4"></textarea></label>
+    <label for="b-msg"><span lang="fr">Votre situation</span><span lang="en">Your situation</span><textarea id="b-msg" rows="3"></textarea></label>
     <div class="send"><button class="btn"><span lang="fr">Écrire par email</span><span lang="en">Write by email</span></button><button class="btn alt" type="button" id="b-copy"><span lang="fr">Copier le message</span><span lang="en">Copy the message</span></button></div><output id="b-out" aria-live="polite"></output></form>
-</section>
-</main></div>
+</div><div class="end"><span>© 2026 Mohamed Oubaich</span><a href="#top"><span lang="fr">Retour à la couverture</span><span lang="en">Back to the cover</span></a></div></div></footer>
+<style>
+@media(max-width:700px){
+.in{width:calc(100% - 40px)}.pg{padding-block:52px}h2{font-size:39px}
+.cover{min-height:calc(100svh - 59px);grid-template-rows:auto minmax(300px,1fr)}
+.cover .l>div{padding:22px 20px 20px}.cover h1{font-size:clamp(46px,14.4vw,62px)}.cover .deck{margin-top:14px;font-size:17px;line-height:1.45}
+.cover .r{height:auto;max-height:none}.cover .r img{top:5%;height:150%}.cover .toc{display:none}
+.edit .in{gap:34px}.edit .big{font-size:26px}.edit li{grid-template-columns:140px minmax(0,1fr);padding:14px 0;font-size:16px}.edit b{font-size:38px}
+.try .hd p{margin-top:10px;font-size:17px}.try .do{width:100%;flex-wrap:nowrap}.try .btn{flex:1 1 auto;padding:10px 12px;font-size:16px}
+.read{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;margin:26px 0 14px}.read div:first-child{grid-column:1/-1}.read b{font-size:32px}.read div:first-child b{font-size:46px}.read .k{font-size:15px}
+#plot{height:290px;font-size:13px}
+#work{padding-top:52px;scroll-margin-top:-26px}
+.mast b a{display:flex;align-items:center;min-height:44px}
+.flip{display:flex;align-items:center;gap:10px}.flip h2{margin-right:auto}.flip p{font-weight:650;font-variant-numeric:tabular-nums}
+.flip button{width:46px;height:46px;border:1.5px solid var(--green);background:none;font-size:20px}.flip button:disabled{opacity:.3}
+#pages{display:flex;gap:14px;margin-top:22px;padding:0 20px 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none;overscroll-behavior-x:contain}#pages::-webkit-scrollbar{display:none}
+.art{flex:0 0 calc(100% - 26px);scroll-snap-align:start;scroll-margin-top:140px;padding:0;border:1px solid var(--ink)}
+.art .in{width:auto;height:100%;grid-template-rows:auto auto auto 1fr;gap:0}
+.art .pic{order:-1!important;margin:0;border-bottom:1px solid var(--ink)}
+.art h2{padding:20px 18px 0;font-size:31px}.art .stand{margin:10px 0 0;padding:0 18px;font-size:20px}
+.art .txt{gap:20px;padding:16px 18px 18px}.art .txt>p{font-size:16.5px;line-height:1.55}.art .txt>p::first-letter{font-size:74px;padding:7px 7px 0 0}
+.art dl{font-size:15px}.art dl div{grid-template-columns:72px minmax(0,1fr);padding:9px 0}
+.note{padding-block:4px 44px;font-size:14px}
+details{border-top:1px solid var(--ink)}.qa .in{gap:28px}.qa .side p{margin-top:10px}
+.qa details{padding:0}.idx details{margin:0;padding:0}.idx{margin-top:24px}.idx details:last-child,.qa details:last-child{border-bottom:1px solid var(--ink)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:62px;padding:12px 0;cursor:pointer}summary::after{content:"+";flex:none;font:400 32px/1 Newsreader,Georgia,serif}details[open]>summary::after{content:"–"}
+.qa h3,.idx h3{font-size:24px;margin:0}.qa details p{margin:0}.qa details a{margin:0 22px 8px 0;padding:11px 0}.idx details p:last-child{padding-bottom:20px}
+.path li{padding:18px 0;gap:4px}.path ol{margin-top:24px}.path li b,.path li h3{font-size:23px}
+footer .g{gap:34px}footer .lead{margin:14px 0 24px;font-size:17px}
+form{margin-inline:-8px;padding:22px 18px}#needs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}#needs small{display:none}#needs label{min-height:58px;gap:10px;font-size:15.5px}
+.end{margin-top:40px}.end a,footer .reach a{min-height:44px}
+}
+@media(max-width:380px){.mast b{font-size:19px}.mast .m{padding:0 11px;font-size:14.5px}}
+@media(min-width:381px) and (max-width:430px){.mast b{font-size:20.5px}.mast .m{padding:0 12px}}
+</style>
 
 <script>
 {
 const $=i=>document.getElementById(i),root=document.documentElement,MAIL='mohamedoubaichdev@gmail.com';
 const t=(fr,en)=>`<span lang="fr">${fr}</span><span lang="en">${en}</span>`;
 const P=[
+{id:'stock',k:'data',n:['Calcul du stock : de 15 minutes à moins de 2 secondes','Stock calculation: from 15 minutes to under 2 seconds'],s:['En production','In production'],
+ q:['Comment supprimer l’attente à chaque consultation du stock ?','How do you remove the wait every time someone checks stock?'],
+ d:['Dans un ERP, chaque demande recalculait tout l’historique des mouvements : entre 2 et 15 minutes d’attente. Le stock et son prix moyen sont maintenant tenus à jour en permanence, et la réponse arrive en moins de 2 secondes.','In an ERP, every request recalculated the full movement history, which took 2 to 15 minutes. Stock and its average price are now kept permanently up to date, and the answer arrives in under 2 seconds.'],
+ f:[['Mouvement','Movement'],['Stock et prix mis à jour','Stock and price updated'],['Lecture directe','Direct read']]},
 {id:'ml',k:'ai',n:['Moteur de machine learning dans un ERP','Machine learning engine inside an ERP'],s:['Livré en décembre 2026','Delivered December 2026'],
  q:['Comment donner des prédictions à un ERP .NET sans y installer Python ?','How do you give a .NET ERP predictions without putting Python in it?'],
  d:['Moteur d’entraînement, catalogue de modèles, prédiction et détection d’anomalies. Premier cas d’usage : la prévision de production. Les agents IA de l’ERP peuvent l’appeler comme un outil.','Training engine, model catalogue, prediction and anomaly detection. First use case: production forecasting. The ERP’s AI agents can call it as a tool.'],
@@ -247,17 +246,18 @@ const P=[
 ];
 const bx=(x,y,w,h,f,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
 const say=(x,y,fr,en,a='')=>`<text lang="fr" x="${x}" y="${y}" ${a}>${fr}</text><text lang="en" x="${x}" y="${y}" ${a}>${en}</text>`;
-const grid=(x,y,on,c1,c2)=>bx(x,y,170,190,'#1c1433',8)+[0,1,2,3,4].map(j=>[0,1,2].map(i=>bx(x+12+i*50,y+14+j*34,44,24,on.includes(j)?c2:c1,3)).join('')).join('');
+const grid=(x,y,on,c1,c2)=>bx(x,y,170,190,'#15211c',8)+[0,1,2,3,4].map(j=>[0,1,2].map(i=>bx(x+12+i*50,y+14+j*34,44,24,on.includes(j)?c2:c1,3)).join('')).join('');
 const ART={
-ml:`<path d="M40 250H524" stroke="#1c1433" stroke-width="3"/><path d="M330 158C380 120 440 96 520 56V148C450 152 390 168 330 176Z" fill="#fff" opacity=".55"/><path d="M40 214C80 206 96 170 140 178S200 222 244 190 296 150 330 166" fill="none" stroke="#1c1433" stroke-width="6" stroke-linecap="round"/><path d="M330 166C390 146 450 122 520 100" fill="none" stroke="#c2267a" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 13"/><path d="M330 60V250" stroke="#1c1433" stroke-width="2" stroke-dasharray="5 6"/>${[34,52,40,66,84,72].map((h,x)=>bx(56+x*46,250-h*.62,26,h*.62,'#b9a5f5',2)).join('')}${say(40,46,'Valeurs mesurées','Measured values')}${say(346,46,'Prévision','Forecast','fill="#a81d68"')}<text x="40" y="280" font-size="16">Python</text><text x="284" y="280" font-size="16" text-anchor="middle">ONNX</text><text x="524" y="280" font-size="16" text-anchor="end">.NET</text>`,
-cdc:`${grid(36,64,[1,3],'#7b56e3','#c9f24d')}${grid(354,64,[1,3],'#453569','#c9f24d')}<path d="M206 124H354M206 192H354" stroke="#1c1433" stroke-width="3" stroke-dasharray="6 7"/><g class="mv">${bx(216,113,36,22,'#c9f24d',3)}${bx(216,181,36,22,'#c9f24d',3)}</g>${say(36,46,'Base ERP','ERP database')}${say(354,46,'Entrepôt','Warehouse')}${say(280,284,'Seules les lignes modifiées circulent','Only changed rows travel','text-anchor="middle" font-size="16"')}`,
-tab:`<g transform="translate(96 150)"><path d="M0-72 66-38V38L0 74-66 38V-38Z" fill="#5b2fd0"/><path d="M0-72 66-38 0-4-66-38Z" fill="#b9a5f5"/><path d="M0-4 66-38V38L0 74Z" fill="#6d45dd"/><path d="M-33-55 33-21V56M33-55-33-21V56M-66 0 0 35 66 0" fill="none" stroke="#ffffff" stroke-width="2.5"/></g><path d="M186 150H240M228 138l14 12-14 12" fill="none" stroke="#1c1433" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M396 150 296 78M396 150 496 78M396 150 296 222M396 150 496 222" stroke="#1c1433" stroke-width="4"/>${[[256,56],[456,56],[256,200],[456,200]].map(p=>bx(p[0],p[1],80,44,'#b9a5f5',6)+bx(p[0],p[1],80,14,'#5b2fd0',6)).join('')}${bx(342,112,108,76,'#c9f24d',6)}${bx(342,112,108,18,'#1c1433',6)}${say(396,162,'Faits','Facts','text-anchor="middle"')}${say(96,268,'Cube','Cube','text-anchor="middle"')}${say(396,282,'Modèle tabulaire','Tabular model','text-anchor="middle"')}`,
-crop:`<path d="M-10 300C60 170 90 120 60-10H-10Z" fill="#ddd2fa"/><path d="M570 300C480 210 480 90 540-10H570Z" fill="#ddd2fa"/>${bx(196,18,168,300,'#1c1433',24)}${bx(206,30,148,280,'#f3effd',15)}<path d="M280 206V148" stroke="#1d4a33" stroke-width="6"/><path d="M280 186C216 176 214 104 280 56 346 104 344 176 280 186Z" fill="#3d9458"/><path d="M280 184V74M280 154l-32-22M280 154l32-22M280 122l-24-18M280 122l24-18" stroke="#1d4a33" stroke-width="3" fill="none"/><circle cx="304" cy="136" r="12" fill="#8a5a34"/><circle cx="262" cy="112" r="7" fill="#8a5a34"/><path d="M220 70V50H240M320 50H340V70M340 176V196H320M240 196H220V176" fill="none" stroke="#fff" stroke-width="5"/><path class="scan" d="M218 60H342" stroke="#c9f24d" stroke-width="4"/>${bx(218,216,124,36,'#c9f24d',8)}${say(280,240,'Diagnostic','Diagnosis','text-anchor="middle"')}${bx(218,262,124,9,'#cfc4ee')}${bx(218,279,84,9,'#cfc4ee')}`,
-net:`<path d="M280 150 110 80M280 150 450 80M280 150 110 224M280 150 450 224" stroke="#1c1433" stroke-width="4" stroke-dasharray="7 7"/>${[[42,52,'Données','Data'],[382,52,'Entraînement','Training'],[42,196,'Identité','Identity'],[382,196,'Prédiction','Prediction']].map(b=>bx(b[0],b[1],136,56,'#ffffff',8)+say(b[0]+68,b[1]+34,b[2],b[3],'text-anchor="middle" font-size="16"')).join('')}<path d="M280 88 334 119V181L280 212 226 181V119Z" fill="#1c1433"/><text x="280" y="156" text-anchor="middle" fill="#c9f24d">ML.NET</text>`,
-fraud:`${Array.from({length:74},(_,i)=>{const a=i*2.4,r=9.4*Math.sqrt(i);return`<circle cx="${(270+r*1.75*Math.cos(a)).toFixed()}" cy="${(158+r*Math.sin(a)).toFixed()}" r="5.5" fill="#6d45dd"/>`}).join('')}${[[474,62],[72,78],[486,236]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#c2267a"/><circle class="ring" cx="${p[0]}" cy="${p[1]}" r="21" fill="none" stroke="#c2267a" stroke-width="4"/>`).join('')}${say(462,112,'À vérifier','To check','text-anchor="middle" fill="#c2267a"')}${say(270,284,'Comportement habituel','Usual behaviour','text-anchor="middle"')}`};
-const D={de:['Ingénierie des données','Data engineering','#5b2fd0',[
-['SQL Server','cdc tab','Base centrale de l’ERP : conception, optimisation d’index et traitements planifiés.','The ERP’s core database: design, index tuning and scheduled jobs.'],
-['T-SQL','cdc','Procédures de calcul du stock et de sa valorisation au coût moyen pondéré, déployées en production.','Procedures that compute stock and its weighted average cost, deployed to production.'],
+stock:`${say(30,52,'Avant : 2 à 15 min','Before: 2 to 15 min')}<rect x="30" y="68" width="67" height="54" fill="#2c6a54"/><rect x="97" y="68" width="433" height="54" fill="#a8c2b6"/>${say(30,184,'Maintenant','Now')}<rect x="30" y="200" width="3" height="54" fill="#b4530f"/>${say(48,242,'moins de 2 s','under 2 s','fill="#8f3f0a" style="font-size:44px"')}`,
+ml:`<path d="M40 250H524" stroke="#15211c" stroke-width="3"/><path d="M330 158C380 120 440 96 520 56V148C450 152 390 168 330 176Z" fill="#fff" opacity=".55"/><path d="M40 214C80 206 96 170 140 178S200 222 244 190 296 150 330 166" fill="none" stroke="#15211c" stroke-width="6" stroke-linecap="round"/><path d="M330 166C390 146 450 122 520 100" fill="none" stroke="#b4530f" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 13"/><path d="M330 60V250" stroke="#15211c" stroke-width="2" stroke-dasharray="5 6"/>${[34,52,40,66,84,72].map((h,x)=>bx(56+x*46,250-h*.62,26,h*.62,'#a8c2b6',2)).join('')}${say(40,46,'Valeurs mesurées','Measured values')}${say(346,46,'Prévision','Forecast','fill="#8f3f0a"')}<text x="40" y="280" font-size="16">Python</text><text x="284" y="280" font-size="16" text-anchor="middle">ONNX</text><text x="524" y="280" font-size="16" text-anchor="end">.NET</text>`,
+cdc:`${grid(36,64,[1,3],'#5f8f7a','#e79a1f')}${grid(354,64,[1,3],'#3d5a4d','#e79a1f')}<path d="M206 124H354M206 192H354" stroke="#15211c" stroke-width="3" stroke-dasharray="6 7"/><g class="mv">${bx(216,113,36,22,'#e79a1f',3)}${bx(216,181,36,22,'#e79a1f',3)}</g>${say(36,46,'Base ERP','ERP database')}${say(354,46,'Entrepôt','Warehouse')}${say(280,284,'Seules les lignes modifiées circulent','Only changed rows travel','text-anchor="middle" font-size="16"')}`,
+tab:`<g transform="translate(96 150)"><path d="M0-72 66-38V38L0 74-66 38V-38Z" fill="#153a2e"/><path d="M0-72 66-38 0-4-66-38Z" fill="#a8c2b6"/><path d="M0-4 66-38V38L0 74Z" fill="#2c6a54"/><path d="M-33-55 33-21V56M33-55-33-21V56M-66 0 0 35 66 0" fill="none" stroke="#ffffff" stroke-width="2.5"/></g><path d="M186 150H240M228 138l14 12-14 12" fill="none" stroke="#15211c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M396 150 296 78M396 150 496 78M396 150 296 222M396 150 496 222" stroke="#15211c" stroke-width="4"/>${[[256,56],[456,56],[256,200],[456,200]].map(p=>bx(p[0],p[1],80,44,'#a8c2b6',6)+bx(p[0],p[1],80,14,'#153a2e',6)).join('')}${bx(342,112,108,76,'#e79a1f',6)}${bx(342,112,108,18,'#15211c',6)}${say(396,162,'Faits','Facts','text-anchor="middle"')}${say(96,268,'Cube','Cube','text-anchor="middle"')}${say(396,282,'Modèle tabulaire','Tabular model','text-anchor="middle"')}`,
+crop:`<path d="M-10 300C60 170 90 120 60-10H-10Z" fill="#f9dc9a"/><path d="M570 300C480 210 480 90 540-10H570Z" fill="#f9dc9a"/>${bx(196,18,168,300,'#15211c',24)}${bx(206,30,148,280,'#fff',15)}<path d="M280 206V148" stroke="#1d4a33" stroke-width="6"/><path d="M280 186C216 176 214 104 280 56 346 104 344 176 280 186Z" fill="#3d9458"/><path d="M280 184V74M280 154l-32-22M280 154l32-22M280 122l-24-18M280 122l24-18" stroke="#1d4a33" stroke-width="3" fill="none"/><circle cx="304" cy="136" r="12" fill="#8a5a34"/><circle cx="262" cy="112" r="7" fill="#8a5a34"/><path d="M220 70V50H240M320 50H340V70M340 176V196H320M240 196H220V176" fill="none" stroke="#fff" stroke-width="5"/><path class="scan" d="M218 60H342" stroke="#e79a1f" stroke-width="4"/>${bx(218,216,124,36,'#e79a1f',8)}${say(280,240,'Diagnostic','Diagnosis','text-anchor="middle"')}${bx(218,262,124,9,'#d3d8d0')}${bx(218,279,84,9,'#d3d8d0')}`,
+net:`<path d="M280 150 110 80M280 150 450 80M280 150 110 224M280 150 450 224" stroke="#15211c" stroke-width="4" stroke-dasharray="7 7"/>${[[42,52,'Données','Data'],[382,52,'Entraînement','Training'],[42,196,'Identité','Identity'],[382,196,'Prédiction','Prediction']].map(b=>bx(b[0],b[1],136,56,'#ffffff',8)+say(b[0]+68,b[1]+34,b[2],b[3],'text-anchor="middle" font-size="16"')).join('')}<path d="M280 88 334 119V181L280 212 226 181V119Z" fill="#15211c"/><text x="280" y="156" text-anchor="middle" fill="#e79a1f">ML.NET</text>`,
+fraud:`${Array.from({length:74},(_,i)=>{const a=i*2.4,r=9.4*Math.sqrt(i);return`<circle cx="${(270+r*1.75*Math.cos(a)).toFixed()}" cy="${(158+r*Math.sin(a)).toFixed()}" r="5.5" fill="#2c6a54"/>`}).join('')}${[[474,62],[72,78],[486,236]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#b4530f"/><circle class="ring" cx="${p[0]}" cy="${p[1]}" r="21" fill="none" stroke="#b4530f" stroke-width="4"/>`).join('')}${say(462,112,'À vérifier','To check','text-anchor="middle" fill="#b4530f"')}${say(270,284,'Comportement habituel','Usual behaviour','text-anchor="middle"')}`};
+const D={de:['Ingénierie des données','Data engineering','#153a2e',[
+['SQL Server','cdc tab stock','Base centrale de l’ERP : conception, optimisation d’index et traitements planifiés.','The ERP’s core database: design, index tuning and scheduled jobs.'],
+['T-SQL','cdc stock','Procédures de calcul du stock et de sa valorisation au coût moyen pondéré, déployées en production.','Procedures that compute stock and its weighted average cost, deployed to production.'],
 ['CDC','cdc','Capture des changements pour alimenter l’entrepôt sans rechargement complet.','Change capture that feeds the warehouse without full reloads.'],
 ['SSIS','tab','Chargement de l’entrepôt depuis les bases de l’ERP.','Loading the warehouse from the ERP databases.'],
 ['PostgreSQL','','Bases relationnelles pour applications et services Python.','Relational databases for applications and Python services.'],
@@ -306,7 +306,7 @@ gen:['IA générative et agents','Generative AI and agents','#8a2fb5',[
 [['Bases vectorielles','Vector databases'],'','Recherche par le sens, avec Qdrant.','Search by meaning, with Qdrant.'],
 ['Ollama','','Modèle de langage local pour trier des offres dans un agent personnel.','A local language model that sorts job listings in a personal agent.']]],
 dev:['Développement','Development','#3f7414',[
-['C#','ml tab net','Mon langage principal, sur toute la plateforme ERP.','My main language, across the whole ERP platform.'],
+['C#','ml tab net stock','Mon langage principal, sur toute la plateforme ERP.','My main language, across the whole ERP platform.'],
 ['ASP.NET Core','ml net','Services et socle web de l’ERP.','The ERP’s services and web foundation.'],
 ['Blazor Server','ml tab','Interface de l’ERP, avec les composants Syncfusion.','The ERP’s interface, with Syncfusion components.'],
 ['VB.NET','','Maintenance et migration de modules historiques.','Maintaining and migrating legacy modules.'],
@@ -342,45 +342,19 @@ ops:['Architecture, cloud et qualité','Architecture, cloud and quality','#b3245
 ['Microservices','net','Découpage de la plateforme de prédiction en services.','Splitting the prediction platform into services.'],
 ['Grafana','','Conception d’une supervision centralisée pour un parc de serveurs SQL, avec Telegraf et InfluxDB.','Design of central monitoring for a fleet of SQL servers, with Telegraf and InfluxDB.']]]};
 const CORE=new Set(['SQL Server','T-SQL','CDC','SSIS','PostgreSQL','Azure Data Factory','Microsoft Fabric','Databricks','Star schema modelling','SSAS Tabular','DAX','Power BI','SSAS Multidimensional','MDX','Python','ONNX Runtime','Anomaly detection','ML.NET','Scikit-learn','PyTorch','TensorFlow','XGBoost','AI agents','RAG','OpenAI API','Claude API','Azure OpenAI','LangChain','C#','ASP.NET Core','Blazor Server','Entity Framework Core','REST APIs','SignalR','TypeScript','VB.NET','Azure DevOps','Docker','Kubernetes','Clean Architecture','Microservices','Azure App Service','SonarQube']);
-const core=s=>CORE.has(Array.isArray(s[0])?s[0][1]:s[0]),nm=s=>Array.isArray(s[0])?t(...s[0]):s[0].replace('&','&amp;'),uses=s=>s[1].split(' ').filter(Boolean);
-const status=p=>`<span class="dot ${p.w?'wip':''}">${t(...p.s)}</span>`;
-
-// Views
-const VIEWS=['overview','projects','skills','background','contact'];
-const show=()=>{let h=location.hash.slice(1),p=P.find(x=>'p-'+x.id===h);if(p){open(p.id);h='projects'}if(!VIEWS.includes(h))h='overview';
- for(const v of VIEWS)$('v-'+v).hidden=v!==h;for(const a of $('nav').children)a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
-
-// Questions
 const ASK=[
 ['Mes rapports ne donnent pas tous le même chiffre','My reports don’t agree on the same number','Je construis un entrepôt de données et des mesures partagées : chaque chiffre a une seule définition, dans tous les rapports.','I build a data warehouse and shared measures, so each number has one definition across every report.','tab','b-bi'],
-['Mon système est lent','My system is slow','Je cherche d’abord ce qui coûte : requêtes, index, calculs refaits à chaque appel. J’ai par exemple remplacé un calcul de stock refait à chaque demande par un stock tenu à jour en permanence, aujourd’hui en production.','I first find what costs time: queries, indexes, repeated calculations. For example, I replaced a stock calculation redone on every request with a stock kept permanently up to date, now in production.','','b-sql'],
-['Je veux prévoir ou repérer des anomalies','I want forecasts or anomaly detection','C’est ce que montre le graphique de cette page. Sur un vrai projet, le modèle est entraîné sur vos données et placé dans votre logiciel.','That is what the chart on this page shows. On a real project, the model is trained on your data and placed in your software.','ml','b-pred'],
+['Mon système est lent','My system is slow','Je cherche d’abord ce qui coûte : requêtes, index, calculs refaits à chaque appel. J’ai par exemple remplacé un calcul de stock refait à chaque demande par un stock tenu à jour en permanence : l’attente est passée de 2 à 15 minutes à moins de 2 secondes.','I first find what costs time: queries, indexes, repeated calculations. For example, I replaced a stock calculation redone on every request with a stock kept permanently up to date: the wait went from 2 to 15 minutes down to under 2 seconds.','stock','b-sql'],
+['Je veux prévoir ou repérer des anomalies','I want forecasts or anomaly detection','J’entraîne un modèle sur votre historique et je le place dans votre logiciel. Il prévoit la suite et signale ce qui sort de l’ordinaire, comme le graphique que vous pouvez essayer sur cette page.','I train a model on your history and place it in your software. It forecasts what comes next and flags anything unusual, like the chart you can try on this page.','ml','b-pred'],
 ['Je veux ajouter de l’IA à mon logiciel','I want to add AI to my software','J’entraîne le modèle sur vos données, puis je l’intègre dans l’outil que vos équipes utilisent déjà, directement ou par une API.','I train the model on your data, then build it into the tool your teams already use, directly or through an API.','ml','b-ml'],
 ['Mon logiciel a vieilli','My software is outdated','Je modernise par étapes, sans tout arrêter : le code d’abord, puis l’interface, les rapports et les mises à jour.','I modernise step by step without stopping everything: the code first, then the interface, reports and updates.','','b-net']];
-$('ask').innerHTML=ASK.map((q,i)=>`<li><button type="button" aria-expanded="${!i}">${t(q[0],q[1])}</button><div ${i?'hidden':''}><p>${t(q[2],q[3])}</p>${q[4]?`<a href="#p-${q[4]}">${t('Voir un projet lié','See a related project')}</a>`:''}<a href="#contact" data-need="${q[5]}">${t('En parler','Talk about it')}</a></div></li>`).join('');
-$('ask').onclick=e=>{const b=e.target.closest('button'),a=e.target.closest('[data-need]');if(a)$(a.dataset.need).checked=true;if(!b)return;const on=b.getAttribute('aria-expanded')==='true';for(const x of $('ask').children){const o=x.firstChild===b&&!on;x.firstChild.setAttribute('aria-expanded',o);x.lastChild.hidden=!o}};
-
-// Project board: number of technologies per domain
-const KEYS=Object.keys(D),count=(p,k)=>D[k][3].filter(s=>uses(s).includes(p.id)).length;
-$('board').innerHTML=`<thead><tr><th>${t('Projet','Project')}</th><th>${t('État','Status')}</th>${KEYS.map(k=>`<th>${t(D[k][0],D[k][1])}</th>`).join('')}</tr></thead><tbody>${P.map(p=>`<tr><td><a href="#p-${p.id}">${t(...p.n)}</a></td><td>${status(p)}</td>${KEYS.map(k=>{const n=count(p,k);return`<td><span class="cell" style="background:${n?`color-mix(in srgb,#5b2fd0 ${Math.min(100,14+n*17)}%,#fff)`:'#f7f4fe'};color:${n>2?'#fff':'#1c1433'}">${n||''}</span></td>`}).join('')}</tr>`).join('')}</tbody>`;
-
-// Projects
-$('list').innerHTML=P.map(p=>`<button type="button" data-p="${p.id}"><b>${t(...p.n)}</b>${status(p)}</button>`).join('');
-const open=id=>{const p=P.find(x=>x.id===id),st=KEYS.flatMap(k=>D[k][3]).filter(s=>uses(s).includes(id));
- for(const b of $('list').children)b.setAttribute('aria-pressed',b.dataset.p===id);
- $('one').innerHTML=`<div id="p-${id}"><svg viewBox="0 0 560 300" aria-hidden="true">${ART[id]}</svg><div class="b"><div><h2>${t(...p.n)}</h2><p class="soft" style="margin-top:6px">${status(p)}</p></div><dl><dt>${t('Problème','Problem')}</dt><dd class="q">${t(...p.q)}</dd></dl><dl><dt>${t('Approche','Approach')}</dt><dd>${t(...p.d)}</dd></dl><dl><dt>${t('Étapes','Steps')}</dt><dd class="steps">${p.f.map(x=>`<span class="n">${t(...x)}</span>`).join('<i></i>')}</dd></dl><dl><dt>${t('Technologies','Technologies')}</dt><dd class="tags">${st.map(s=>`<span>${nm(s)}</span>`).join('')}</dd></dl></div></div>`};
-$('list').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.p)};open(P[0].id);
-
-// Skills
-$('doms').innerHTML=KEYS.map(k=>`<div class="p dom"><h2>${t(D[k][0],D[k][1])}</h2><div>${D[k][3].map((s,i)=>[s,i]).sort((a,b)=>core(b[0])-core(a[0])).map(([s,i])=>`<button type="button" class="${core(s)?'':'x'}" data-k="${k}" data-i="${i}">${nm(s)}</button>`).join('')}</div></div>`).join('');
-let match=null;const pick=(k,i)=>{const s=D[k][3][i],u=uses(s);
- document.querySelectorAll('.dom button').forEach(b=>{const on=b.dataset.k===k&&+b.dataset.i===i;b.setAttribute('aria-pressed',on);b.classList.toggle('rel',!on&&uses(D[b.dataset.k][3][b.dataset.i]).some(x=>u.includes(x)));b.classList.toggle('off',!!match&&!match.has(b.dataset.k+b.dataset.i))});
- $('info').innerHTML=`<h2>${nm(s)}</h2><p>${t(s[2],s[3])}</p><div>${u.map(id=>`<a href="#p-${id}">${t(...P.find(p=>p.id===id).n)}</a>`).join('')}</div>`};
-$('doms').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k,+b.dataset.i)};
-const plain=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-$('b-find').oninput=()=>{const q=plain($('b-find').value.trim());match=q?new Set():null;let f;if(q)for(const k of KEYS)D[k][3].forEach((s,i)=>{if(plain([s[0],s[2],s[3]].flat().join(' ')).includes(q)){match.add(k+i);f=f||[k,i]}});$('none').hidden=!q||!!f;pick(...(f||['ml',0]))};
-pick('ml',0);
-
+const core=s=>CORE.has(Array.isArray(s[0])?s[0][1]:s[0]),nm=s=>Array.isArray(s[0])?t(...s[0]):s[0].replace('&','&amp;'),uses=s=>s[1].split(' ').filter(Boolean);
+$('toc').innerHTML=P.map(p=>`<li><a href="#p-${p.id}">${t(...p.n)}</a></li>`).join('');
+const list=a=>a.map(nm).join(', ');
+$('pages').innerHTML=P.map(p=>`<section class="art pg" id="p-${p.id}"><div class="in"><h2>${t(...p.n)}</h2><p class="stand">${t(...p.q)}</p><div class="pic"><svg viewBox="0 0 560 300" aria-hidden="true">${ART[p.id]}</svg></div><div class="txt"><p>${t(...p.d)}</p><dl><div><dt>${t('État','Status')}</dt><dd>${t(...p.s)}</dd></div><div><dt>${t('Étapes','Steps')}</dt><dd>${p.f.map(x=>t(...x)).join(' → ')}</dd></div><div><dt>${t('Outils','Tools')}</dt><dd>${list(Object.values(D).flatMap(d=>d[3]).filter(s=>uses(s).includes(p.id)))}</dd></div></dl></div></div></section>`).join('');
+$('qa').innerHTML=ASK.map(q=>`<details open><summary><h3>${t(q[0],q[1])}</h3></summary><p>${t(q[2],q[3])}</p>${q[4]?`<a href="#p-${q[4]}">${t('Lire le projet lié','Read the related project')}</a>`:''}<a href="#contact" data-need="${q[5]}">${t('En parler','Talk about it')}</a></details>`).join('');
+$('qa').onclick=e=>{const a=e.target.closest('[data-need]');if(a)$(a.dataset.need).checked=true};
+$('idx').innerHTML=Object.values(D).map(d=>`<details open><summary><h3>${t(d[0],d[1])}</h3></summary><p>${list(d[3].filter(core))}</p><p>${list(d[3].filter(s=>!core(s)))}</p></details>`).join('');
 // Forecast: y = a + b·i + c·sin + d·cos, least squares; values far from the curve are set aside, then the curve is fitted again
 const N=24,F=6,START=[142,150,171,183,196,204,199,186,178,169,163,172,168,179,196,214,224,231,229,213,201,194,190,201];
 let Y=[...START];const row=i=>[1,i,Math.sin(i*Math.PI/6),Math.cos(i*Math.PI/6)];
@@ -392,13 +366,13 @@ const mon=(i,o)=>new Date(2025,i,1).toLocaleDateString(root.lang,o),num=v=>Math.
 const svg=$('plot');let geo;
 const plot=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const m=solve(),L=38,B=28,T=14,X=i=>L+(W-L-14)*i/(N+F-1),fut=[...Array(F)].map((_,j)=>N+j);
  const hi=Math.max(320,...Y,...fut.map(i=>m.f(i)+m.e(i)))*1.03,y=v=>H-B-(H-B-T)*v/hi;geo={H,B,T,hi};
- const path=(is,f)=>'M'+is.map(i=>X(i).toFixed(1)+' '+y(f(i)).toFixed(1)).join('L'),all=[...Array(N+F).keys()],every=W<560?12:3,big=W<560?7:6;
+ const path=(is,f)=>'M'+is.map(i=>X(i).toFixed(1)+' '+y(f(i)).toFixed(1)).join('L'),all=[...Array(N+F).keys()],every=W<560?12:3,big=W<560?5:6;
  const act=document.activeElement?.dataset?.pt;
- svg.innerHTML=[0,100,200,300].map(v=>`<path d="M${L} ${y(v)}H${W-10}" stroke="#ffffff${v?'1f':'66'}"/><text x="${L-8}" y="${y(v)+5}" text-anchor="end" fill="#d5c9f3">${v}</text>`).join('')
- +all.filter(i=>i%every===0).map(i=>`<text x="${X(i)}" y="${H-6}" text-anchor="${i?'middle':'start'}" fill="#d5c9f3">${mon(i,{month:'short',year:i%12?undefined:'2-digit'})}</text>`).join('')
- +`<rect x="${X(N-.5)}" y="${T}" width="${W-10-X(N-.5)}" height="${H-B-T}" fill="#ffffff12"/><text x="${W<560?W-12:X(N-.5)+8}" y="${T+(W<560?-2:18)}" text-anchor="${W<560?'end':'start'}" fill="#fff" font-weight="700">${root.lang==='fr'?'Prévision':'Forecast'}</text>`
- +`<path d="${path(fut,i=>m.f(i)+m.e(i))}L${[...fut].reverse().map(i=>X(i)+' '+y(m.f(i)-m.e(i))).join('L')}Z" fill="#c9f24d" opacity=".28"/><path d="${path(all.slice(0,N),m.f)}" fill="none" stroke="#c9f24d" stroke-width="2" opacity=".6" stroke-dasharray="3 6"/><path d="${path([N-1,...fut],m.f)}" fill="none" stroke="#c9f24d" stroke-width="4" stroke-linejoin="round"/><path d="${path(all.slice(0,N),i=>Y[i])}" fill="none" stroke="#b9a5f5" stroke-width="3" stroke-linejoin="round"/>`
- +Y.map((v,i)=>{const bad=m.out.includes(i);return`<g class="pt" data-pt="${i}" tabindex="0" role="slider" aria-label="${mon(i,{month:'long',year:'numeric'})}" aria-valuenow="${Math.round(v)}" aria-valuemin="0" aria-valuemax="320"><rect x="${X(i)-(X(1)-X(0))/2}" y="${y(v)-24}" width="${X(1)-X(0)}" height="48" fill="transparent"/>${bad?`<circle cx="${X(i)}" cy="${y(v)}" r="14" fill="none" stroke="#ff8fc4" stroke-width="3"/>`:''}<circle class="c" cx="${X(i)}" cy="${y(v)}" r="${big}" fill="${bad?'#ff8fc4':'#fff'}" stroke="#2a1650" stroke-width="2"/></g>`}).join('');
+ svg.innerHTML=[0,100,200,300].map(v=>`<path d="M${L} ${y(v)}H${W-10}" stroke="${v?'#ddd3b4':'#15211c'}"/><text x="${L-8}" y="${y(v)+5}" text-anchor="end" fill="#4a5750">${v}</text>`).join('')
+ +all.filter(i=>i%every===0).map(i=>`<text x="${X(i)}" y="${H-6}" text-anchor="${i?'middle':'start'}" fill="#4a5750">${mon(i,{month:'short',year:i%12?undefined:'2-digit'})}</text>`).join('')
+ +`<rect x="${X(N-.5)}" y="${T}" width="${W-10-X(N-.5)}" height="${H-B-T}" fill="#fff" opacity=".6"/><text x="${W<560?W-12:X(N-.5)+8}" y="${T+(W<560?-2:18)}" text-anchor="${W<560?'end':'start'}" fill="#8f3f0a" font-weight="700">${root.lang==='fr'?'Prévision':'Forecast'}</text>`
+ +`<path d="${path(fut,i=>m.f(i)+m.e(i))}L${[...fut].reverse().map(i=>X(i)+' '+y(m.f(i)-m.e(i))).join('L')}Z" fill="#f4bf4f" opacity=".5"/><path d="${path(all.slice(0,N),m.f)}" fill="none" stroke="#b4530f" stroke-width="2" opacity=".75" stroke-dasharray="3 6"/><path d="${path([N-1,...fut],m.f)}" fill="none" stroke="#b4530f" stroke-width="4" stroke-linejoin="round"/><path d="${path(all.slice(0,N),i=>Y[i])}" fill="none" stroke="#15211c" stroke-width="3" stroke-linejoin="round"/>`
+ +Y.map((v,i)=>{const bad=m.out.includes(i);return`<g class="pt" data-pt="${i}" tabindex="0" role="slider" aria-label="${mon(i,{month:'long',year:'numeric'})}" aria-valuenow="${Math.round(v)}" aria-valuemin="0" aria-valuemax="320"><rect x="${X(i)-(X(1)-X(0))/2}" y="${y(v)-24}" width="${X(1)-X(0)}" height="48" fill="transparent"/>${bad?`<circle cx="${X(i)}" cy="${y(v)}" r="14" fill="none" stroke="#8f3f0a" stroke-width="3"/><text x="${X(i)}" y="${y(v)+(y(v)>H-B-42?-24:34)}" text-anchor="middle" fill="#8f3f0a" font-weight="700">${root.lang==='fr'?'Anormal':'Unusual'}</text>`:''}<circle class="c" cx="${X(i)}" cy="${y(v)}" r="${big}" fill="${bad?'#8f3f0a':'#fff'}" stroke="#15211c" stroke-width="2"/></g>`}).join('');
  if(act)svg.querySelector(`[data-pt="${act}"]`)?.focus({preventScroll:true});
  const s=fut.reduce((a,i)=>a+m.f(i),0),p=[12,13,14,15,16,17].reduce((a,i)=>a+(m.out.includes(i)?m.f(i):Y[i]),0),g=(s/p-1)*100;
  $('r1').textContent=num(s)+' k€';$('r2').textContent=(g>=0?'+':'−')+Math.abs(g).toLocaleString(root.lang,{maximumFractionDigits:1,minimumFractionDigits:1})+(root.lang==='fr'?' %':'%');
@@ -411,15 +385,21 @@ svg.onkeydown=e=>{const g=e.target.closest('.pt'),d={ArrowUp:5,ArrowDown:-5}[e.k
 $('reset').onclick=()=>{Y=[...START];plot()};
 $('shock').onclick=()=>{Y=[...START];const i=3+Math.floor(Math.random()*18);Y[i]*=.45;plot()};
 const ro=new ResizeObserver(plot);ro.observe(svg);
-
-// Language and contact
+svg.addEventListener('touchstart',e=>{if(e.target.closest('.pt'))e.preventDefault()},{passive:false});
 const setLang=l=>{root.dataset.lang=root.lang=l;$('lang').textContent=l==='fr'?'English':'Français';plot();try{localStorage.setItem('lang',l)}catch{}};
 let l0;try{l0=localStorage.getItem('lang')}catch{}setLang(l0||(/^fr/i.test(navigator.language)?'fr':'en'));
 $('lang').onclick=()=>setLang(root.lang==='fr'?'en':'fr');
 const compose=()=>{const l=root.lang,fr=l==='fr',n=[...$('needs').querySelectorAll('input:checked')].map(c=>c.parentNode.querySelector(`b [lang=${l}]`).textContent).join(', ');return[fr?'Bonjour Mohamed,':'Hello Mohamed,',n&&(fr?'Besoin : ':'Need: ')+n+'.',$('b-msg').value.trim(),$('b-who').value.trim()].filter(Boolean).join('\n\n')};
 $('brief').onsubmit=e=>{e.preventDefault();const a=document.createElement('a');a.href=`mailto:${MAIL}?subject=${encodeURIComponent(root.lang==='fr'?'Projet data / IA':'Data / AI project')}&body=${encodeURIComponent(compose())}`;a.click();$('b-out').innerHTML=t(`Si rien ne s’ouvre, copiez le message et envoyez-le à ${MAIL}.`,`If nothing opens, copy the message and send it to ${MAIL}.`)};
 $('b-copy').onclick=async()=>{const m=compose();try{await navigator.clipboard.writeText(m);$('b-out').innerHTML=t(`Message copié. Collez-le dans un email à ${MAIL}.`,`Message copied. Paste it into an email to ${MAIL}.`)}catch{$('b-out').textContent=m}};
-addEventListener('hashchange',show);show();
+const phone=matchMedia('(max-width:700px)'),fold=()=>['qa','idx'].forEach(id=>[...$(id).children].forEach((d,i)=>d.open=!phone.matches||!i));fold();phone.onchange=fold;
+const menu=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o);$('menu').innerHTML=o?t('Fermer','Close'):'Menu';document.body.style.overflow=o?'hidden':''};
+$('menu').onclick=()=>menu(!$('nav').classList.contains('open'));$('nav').onclick=e=>{if(e.target.closest('a'))menu(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});matchMedia('(max-width:820px)').onchange=()=>menu(false);
+const pages=$('pages'),step=()=>pages.children[1].offsetLeft-pages.children[0].offsetLeft,at=()=>Math.min(P.length-1,Math.round(pages.scrollLeft/step())),where=()=>{const n=at();$('pos').textContent=`${n+1} / ${P.length}`;$('prev').disabled=!n;$('next').disabled=n===P.length-1};
+const turn=d=>pages.scrollTo({left:(at()+d)*step(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);pages.addEventListener('scroll',where,{passive:true});where();
+if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
 }
 </script>
 </body>
