@@ -271,9 +271,15 @@ const D={de:['Ingénierie des données','Data engineering','#153a2e',[
 ['Airflow','','Planification et suivi des pipelines.','Scheduling and monitoring pipelines.'],
 ['dbt','','Transformations SQL versionnées et testées.','Versioned, tested SQL transformations.'],
 ['MongoDB','','Pipelines d’agrégation pour analyser des journaux de serveur web.','Aggregation pipelines to analyse web server logs.'],
-['Spark','','PySpark : RDD, DataFrame et Spark SQL.','PySpark: RDD, DataFrame and Spark SQL.'],
+['Spark & PySpark','','PySpark : RDD, DataFrame et Spark SQL.','PySpark: RDD, DataFrame and Spark SQL.'],
 ['Kafka','','Flux de données prévu pour CropDoc AI.','Data streaming planned for CropDoc AI.'],
-['Hadoop','','Stockage distribué prévu pour CropDoc AI.','Distributed storage planned for CropDoc AI.']]],
+['Hadoop','','Stockage distribué prévu pour CropDoc AI.','Distributed storage planned for CropDoc AI.'],[['Entrepôts de données','Data warehousing'],'','',''],
+['ETL','','',''],
+[['Optimisation SQL','SQL tuning'],'','',''],
+['Delta Lake','','',''],
+['Snowflake','','',''],
+['BigQuery','','',''],
+['Elasticsearch','','','']]],
 bi:['BI et modélisation','BI and modelling','#0a7c72',[
 [['Modélisation en étoile','Star schema modelling'],'cdc tab','Entrepôts à dimensions partagées pour la production et la qualité.','Warehouses with shared dimensions for production and quality.'],
 [['SSAS multidimensionnel','SSAS Multidimensional'],'tab','Cubes de l’ERP, que je migre vers Tabular.','The ERP’s cubes, which I am migrating to Tabular.'],
@@ -282,7 +288,7 @@ bi:['BI et modélisation','BI and modelling','#0a7c72',[
 ['Power BI','','Tableaux de bord reliés à un modèle de données partagé.','Dashboards connected to a shared data model.'],
 ['Power Query','','Import et nettoyage des sources avant le modèle.','Importing and cleaning sources ahead of the model.'],
 ['SSAS Tabular','tab','Nouveau moteur de reporting de l’ERP, en validation.','The ERP’s new reporting engine, in validation.'],
-['DAX','tab','30 mesures écrites pour le modèle tabulaire.','30 measures written for the tabular model.']]],
+['DAX','tab','30 mesures écrites pour le modèle tabulaire.','30 measures written for the tabular model.'],['SSRS','','','']]],
 ml:['Machine learning et vision','Machine learning and vision','#c2480f',[
 ['Python','ml crop fraud','Entraînement des modèles et scripts de données.','Model training and data scripts.'],
 ['ONNX Runtime','ml','Exécution en .NET de modèles entraînés en Python.','Running Python-trained models in .NET.'],
@@ -297,7 +303,9 @@ ml:['Machine learning et vision','Machine learning and vision','#c2480f',[
 ['PyTorch','crop','Classification des maladies de plantes, en développement.','Plant disease classification, in development.'],
 ['XGBoost','fraud','Classement des transactions suspectes.','Scoring suspicious transactions.'],
 ['Random Forest','fraud','Deuxième avis dans l’ensemble de modèles.','The second opinion in the model ensemble.'],
-['Isolation Forest','fraud','Repérage des comportements inhabituels.','Spotting unusual behaviour.']]],
+['Isolation Forest','fraud','Repérage des comportements inhabituels.','Spotting unusual behaviour.'],['MLOps','','',''],
+['MLflow','','',''],
+['Fine-tuning','','','']]],
 gen:['IA générative et agents','Generative AI and agents','#8a2fb5',[
 [['Agents IA','AI agents'],'ml','Prédictions exposées comme outils pour les agents de l’ERP.','Predictions exposed as tools for the ERP’s agents.'],
 [['API OpenAI','OpenAI API'],'','Modèles GPT intégrés à une application métier.','GPT models built into business software.'],
@@ -324,7 +332,15 @@ dev:['Développement','Development','#3f7414',[
 ['React & Node.js','','Tableau de bord d’analyse de journaux, du serveur à l’interface.','A log analysis dashboard, from server to interface.'],
 ['React Native','crop','Application mobile de CropDoc AI, en développement.','The CropDoc AI mobile app, in development.'],
 ['Flutter','','Messagerie mobile avec Firebase, projet d’études.','Mobile messaging with Firebase, a study project.'],
-['Laravel','','Forum web complet, projet d’études.','A complete web forum, a study project.']]],
+['Laravel','','Forum web complet, projet d’études.','A complete web forum, a study project.'],['Blazor WebAssembly','','',''],
+['Vue','','',''],
+['Dapper','','',''],
+['ADO.NET','','',''],
+['XAML','','',''],
+['Express','','',''],
+['MudBlazor','','',''],
+['Syncfusion','','',''],
+['JWT','','','']]],
 ops:['Architecture, cloud et qualité','Architecture, cloud and quality','#b3245f',[
 ['Azure DevOps','','Intégration et livraison continues pour l’équipe.','Continuous integration and delivery for the team.'],
 ['SonarQube','','Suivi de la qualité du code de l’équipe.','Tracking the team’s code quality.'],
@@ -342,8 +358,13 @@ ops:['Architecture, cloud et qualité','Architecture, cloud and quality','#b3245
 ['Docker','net','Conteneurs de la plateforme de prédiction.','Containers for the prediction platform.'],
 ['GitHub Actions','net','Intégration continue de la plateforme de prédiction.','Continuous integration for the prediction platform.'],
 ['Microservices','net','Découpage de la plateforme de prédiction en services.','Splitting the prediction platform into services.'],
-['Grafana','','Conception d’une supervision centralisée pour un parc de serveurs SQL, avec Telegraf et InfluxDB.','Design of central monitoring for a fleet of SQL servers, with Telegraf and InfluxDB.']]]};
-const CORE=new Set(['SQL Server','T-SQL','CDC','SSIS','PostgreSQL','Azure Data Factory','Microsoft Fabric','Databricks','Star schema modelling','SSAS Tabular','DAX','Power BI','SSAS Multidimensional','MDX','Python','ONNX Runtime','Anomaly detection','ML.NET','Scikit-learn','PyTorch','TensorFlow','XGBoost','AI agents','RAG','OpenAI API','Claude API','Azure OpenAI','LangChain','C#','ASP.NET Core','Blazor Server','Entity Framework Core','REST APIs','SignalR','TypeScript','VB.NET','Azure DevOps','Docker','Kubernetes','Clean Architecture','Microservices','Azure App Service','SonarQube']);
+['Grafana','','Conception d’une supervision centralisée pour un parc de serveurs SQL, avec Telegraf et InfluxDB.','Design of central monitoring for a fleet of SQL servers, with Telegraf and InfluxDB.'],['Microsoft Azure','','',''],
+['AWS','','','']]],
+qa:['Tests et automatisation','Testing and automation','',[
+['xUnit','','',''],['Selenium','','',''],['CI/CD','','',''],['Power Automate','','',''],['n8n','','',''],['bUnit','','',''],['Swagger','','','']]],
+team:['Équipe et méthode','Team and method','',[
+[['Gestion d’équipe','Team leadership'],'','',''],[['Revue de code','Code review'],'','',''],['Agile / Scrum','','',''],['Azure Boards','','','']]]};
+const CORE=new Set(['Data warehousing','ETL','SQL tuning','MLOps','Fine-tuning','Microsoft Azure','AWS','xUnit','Selenium','CI/CD','Power Automate','n8n','Team leadership','Code review','Agile / Scrum','Azure Boards','Snowflake','SQL Server','T-SQL','CDC','SSIS','PostgreSQL','Azure Data Factory','Microsoft Fabric','Databricks','Star schema modelling','SSAS Tabular','DAX','Power BI','SSAS Multidimensional','MDX','Python','ONNX Runtime','Anomaly detection','ML.NET','Scikit-learn','PyTorch','TensorFlow','XGBoost','AI agents','RAG','OpenAI API','Claude API','Azure OpenAI','LangChain','C#','ASP.NET Core','Blazor Server','Entity Framework Core','REST APIs','SignalR','TypeScript','VB.NET','Azure DevOps','Docker','Kubernetes','Clean Architecture','Microservices','Azure App Service','SonarQube']);
 const ASK=[
 ['Mes rapports ne donnent pas tous le même chiffre','My reports don’t agree on the same number','Je construis un entrepôt de données et des mesures partagées : chaque chiffre a une seule définition, dans tous les rapports.','I build a data warehouse and shared measures, so each number has one definition across every report.','tab','b-bi'],
 ['Mon système est lent','My system is slow','Je cherche d’abord ce qui coûte : requêtes, index, calculs refaits à chaque appel. J’ai par exemple remplacé un calcul de stock refait à chaque demande par un stock tenu à jour en permanence : l’attente est passée de 2 à 15 minutes à moins de 2 secondes.','I first find what costs time: queries, indexes, repeated calculations. For example, I replaced a stock calculation redone on every request with a stock kept permanently up to date: the wait went from 2 to 15 minutes down to under 2 seconds.','stock','b-sql'],
